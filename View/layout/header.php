@@ -1,0 +1,38 @@
+<?php
+/**
+ * View/layout/header.php
+ * Variabel dari controller / view:
+ *   $title      => judul halaman (opsional)
+ *   $activePage => 'beranda' | 'produk' | 'pesanan' | 'tentang'
+ *   $isLoggedIn => bool (opsional)
+ */
+$title      = $title ?? 'Air_Advinterior';
+$activePage = $activePage ?? '';
+$isLoggedIn = $isLoggedIn ?? false;
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?= htmlspecialchars($title) ?> | Air_Advinterior</title>
+
+    <link rel="stylesheet" href="<?= BASE_URL ?>/Asset/CSS/style.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/Asset/CSS/front_style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="header-top">
+        <a href="<?= BASE_URL ?>/" class="brand">
+            <img class="brand-logo" src="<?= BASE_URL ?>/Asset/Gambar/logo.png" alt="Logo Air_Advinterior">
+            <span class="brand-name">Air_Advinterior</span>
+        </a>
+        <p class="header-tagline">Jasa Desain Grafis dan Percetakan</p>
+    </div>
+
+    <?php require __DIR__ . '/navbar.php'; ?>
+</header>
+
+<main>

@@ -1,0 +1,110 @@
+/* =========================================================
+   style.css - CSS Global Air_Advinterior
+   Variabel warna, reset, tipografi, dan komponen dasar
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap');
+
+:root {
+    /* Warna utama (teal) */
+    --teal-900: #004a50;
+    --teal-800: #005a61;
+    --teal-700: #006b73;
+    --teal-500: #1aa5a8;
+    --teal-400: #2bb3a9;
+
+    /* Netral */
+    --bg-page: #f1f1f1;
+    --white: #ffffff;
+    --text-dark: #1f2d2f;
+
+    /* Layout */
+    --container-pad: 30px;
+    --radius: 14px;
+    --shadow-soft: 0 4px 10px rgba(0, 0, 0, .25);
+
+    --font-main: 'Montserrat', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--bg-page);
+    color: var(--text-dark);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Pembungkus konten agar rapi di layar lebar */
+.container {
+    width: 100%;
+    max-width: 1366px;
+    margin: 0 auto;
+    padding: 0 var(--container-pad);
+}
+
+/* Tombol dasar */
+.btn {
+    display: inline-block;
+    font-family: var(--font-main);
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+}
+
+.btn-teal {
+    background: var(--teal-700);
+    color: var(--white);
+    box-shadow: 0 0 0 1px var(--teal-500) inset;
+}
+
+.btn-teal:hover {
+    background: var(--teal-500);
+    transform: translateY(-1px);
+}
+
+/* Judul section */
+.section-title {
+    text-align: center;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--teal-800);
+    text-shadow: 2px 2px 3px rgba(0, 0, 0, .25);
+    margin: 40px 0 30px;
+}

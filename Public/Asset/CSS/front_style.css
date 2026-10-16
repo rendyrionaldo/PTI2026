@@ -1,0 +1,369 @@
+/* =========================================================
+   frontend.css - Style khusus halaman user (customer)
+   Header, navbar, slider, arsip, footer, responsif
+   ========================================================= */
+
+/* ---------- HEADER ---------- */
+.site-header {
+    background: var(--teal-900);
+    color: var(--white);
+}
+
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px var(--container-pad);
+    max-width: 1366px;
+    margin: 0 auto;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.brand-logo {
+    width: 94px;
+    height: 94px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #0d1a1c;
+    flex-shrink: 0;
+}
+
+.brand-name {
+    font-size: 2.9rem;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1;
+}
+
+.header-tagline {
+    font-size: 1.9rem;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.15;
+    max-width: 320px;
+}
+
+/* ---------- NAVBAR ---------- */
+.main-nav {
+    background: var(--teal-800);
+    border-radius: 0 0 14px 14px;
+}
+.nav-menu {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1366px;
+    margin: 0 auto;
+    padding: 0 var(--container-pad);
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: 52px;
+}
+
+.nav-list.nav-auth {
+    gap: 24px;
+}
+
+.nav-list a {
+    display: block;
+    padding: 18px 0;
+    font-size: 1.7rem;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--white);
+    border-bottom: 3px solid transparent;
+    transition: border-color .2s, color .2s;
+}
+
+.nav-list a:hover,
+.nav-list a.active {
+    border-bottom-color: var(--teal-400);
+}
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 1.8rem;
+    cursor: pointer;
+    padding: 12px 0;
+}
+
+/* ---------- SLIDER / BANNER ---------- */
+.slider {
+    position: relative;
+    margin: 38px var(--container-pad) 0;
+    border-radius: 18px;
+    overflow: hidden;
+    aspect-ratio: 1306 / 622;
+    background: #ccc;
+}
+
+.slider-track {
+    display: flex;
+    height: 100%;
+    transition: transform .5s ease;
+}
+
+.slide {
+    min-width: 100%;
+    height: 100%;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 66px;
+    height: 66px;
+    border: none;
+    border-radius: 50%;
+    background: var(--teal-400);
+    color: var(--white);
+    font-size: 1.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .2s, transform .2s;
+}
+
+.slider-btn:hover {
+    background: var(--teal-500);
+    transform: translateY(-50%) scale(1.07);
+}
+
+.slider-btn.prev { left: 28px; }
+.slider-btn.next { right: 36px; }
+
+.slider-dots {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+}
+
+.slider-dots button {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, .55);
+    cursor: pointer;
+}
+
+.slider-dots button.active {
+    background: var(--white);
+}
+
+/* ---------- ARSIP ---------- */
+.arsip {
+    padding-bottom: 90px;
+}
+
+.arsip-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 48px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 var(--container-pad);
+}
+
+.arsip-card {
+    aspect-ratio: 250 / 440;
+    border-radius: 4px;
+    overflow: hidden;
+    background: linear-gradient(#bfe6fb, #e6f6ff);
+    box-shadow: 5px 3px 6px rgba(0, 0, 0, .45);
+    transition: transform .25s;
+}
+
+.arsip-card:hover {
+    transform: translateY(-6px);
+}
+
+.arsip-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ---------- FOOTER ---------- */
+.site-footer {
+    background: var(--teal-900);
+    color: var(--white);
+    border-radius: 14px 14px 0 0;
+    margin-top: 40px;
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1.3fr 1.6fr 1.1fr;
+    align-items: start;
+    gap: 20px;
+    max-width: 1366px;
+    margin: 0 auto;
+    padding: 30px var(--container-pad) 28px;
+}
+
+.footer-brand .brand {
+    gap: 14px;
+}
+
+.footer-brand .brand-logo {
+    width: 94px;
+    height: 94px;
+}
+
+.footer-brand .brand-name {
+    font-size: 2.2rem;
+}
+
+.follow-label {
+    margin-top: 6px;
+    font-size: .8rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+.social-links {
+    display: flex;
+    gap: 26px;
+    margin-top: 10px;
+    font-size: 2.3rem;
+}
+
+.social-links a:hover {
+    color: var(--teal-400);
+}
+
+.footer-menu-wrap {
+    display: flex;
+    gap: 36px;
+    align-items: flex-start;
+    padding-top: 28px;
+}
+
+.footer-menu h4 {
+    font-size: .85rem;
+    font-weight: 500;
+    letter-spacing: 5px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin-bottom: 6px;
+}
+
+.footer-menu a {
+    display: block;
+    font-size: .85rem;
+    letter-spacing: 5px;
+    line-height: 1.75;
+}
+
+.footer-menu a:hover {
+    color: var(--teal-400);
+}
+
+.footer-auth {
+    display: flex;
+    gap: 24px;
+    padding-top: 52px;
+}
+
+.footer-auth .btn {
+    font-size: 1.05rem;
+    background: var(--teal-700);
+}
+
+.footer-info {
+    padding-top: 18px;
+}
+
+.footer-info .footer-tagline {
+    font-size: 1.7rem;
+    font-style: italic;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.footer-info p {
+    margin-top: 22px;
+    font-size: .72rem;
+    font-style: italic;
+    letter-spacing: 4px;
+    line-height: 1.3;
+    max-width: 240px;
+    margin-left: 28px;
+}
+
+.footer-bottom {
+    background: var(--teal-800);
+    text-align: center;
+    font-size: .78rem;
+    padding: 10px var(--container-pad);
+    line-height: 1.3;
+}
+
+/* ---------- RESPONSIF ---------- */
+@media (max-width: 1024px) {
+    .brand-name { font-size: 2.2rem; }
+    .header-tagline { font-size: 1.4rem; }
+    .nav-list { gap: 30px; }
+    .nav-list a { font-size: 1.3rem; }
+    .arsip-grid { gap: 24px; }
+    .footer-main { grid-template-columns: 1fr; gap: 28px; }
+    .footer-menu-wrap { padding-top: 0; }
+    .footer-auth { padding-top: 24px; }
+    .footer-info p { margin-left: 0; }
+}
+
+@media (max-width: 768px) {
+    :root { --container-pad: 16px; }
+
+    .header-top { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .brand-logo { width: 64px; height: 64px; }
+    .brand-name { font-size: 1.7rem; }
+    .header-tagline { font-size: 1.1rem; max-width: none; }
+
+    .nav-inner { flex-wrap: wrap; }
+    .nav-toggle { display: block; margin-left: auto; }
+    .nav-menu { display: none; width: 100%; padding-bottom: 12px; }
+    .nav-menu.open { display: block; }
+    .nav-list { flex-direction: column; align-items: flex-start; gap: 0; }
+    .nav-list a { padding: 10px 0; font-size: 1.2rem; }
+
+    .slider-btn { width: 44px; height: 44px; font-size: 1.2rem; }
+    .slider-btn.prev { left: 10px; }
+    .slider-btn.next { right: 10px; }
+
+    .section-title { font-size: 2.2rem; margin: 28px 0 20px; }
+    .arsip-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .footer-menu-wrap { flex-direction: column; gap: 20px; }
+}
