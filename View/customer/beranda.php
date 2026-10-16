@@ -16,7 +16,7 @@ if (empty($banners)) {
     $banners = [['gambar' => 'banner-default.jpg', 'judul' => 'Banner']];
 }
 if (empty($arsip)) {
-    $arsip = array_fill(0, 4, ['gambar' => 'arsip-placeholder.png', 'judul' => 'Arsip']);
+    $arsip = array_fill(0, 6, ['gambar' => 'arsip-placeholder.png', 'judul' => 'Arsip']);
 }
 
 require __DIR__ . '/../layout/header.php';

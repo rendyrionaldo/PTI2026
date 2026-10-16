@@ -7,6 +7,7 @@
 .site-header {
     background: var(--teal-900);
     color: var(--white);
+    border-radius: 0 0 34px 34px ;
 }
 
 .header-top {
@@ -16,6 +17,7 @@
     padding: 14px var(--container-pad);
     max-width: 1366px;
     margin: 0 auto;
+
 }
 
 .brand {
@@ -51,7 +53,7 @@
 /* ---------- NAVBAR ---------- */
 .main-nav {
     background: var(--teal-800);
-    border-radius: 0 0 14px 14px;
+    border-radius: 0 0 24px 24px;
 }
 .nav-menu {
     display: flex;
@@ -187,8 +189,8 @@
 
 .arsip-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 48px;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 35px;
     max-width: 1180px;
     margin: 0 auto;
     padding: 0 var(--container-pad);
@@ -196,7 +198,7 @@
 
 .arsip-card {
     aspect-ratio: 250 / 440;
-    border-radius: 4px;
+    border-radius: 10px;
     overflow: hidden;
     background: linear-gradient(#bfe6fb, #e6f6ff);
     box-shadow: 5px 3px 6px rgba(0, 0, 0, .45);
@@ -217,18 +219,19 @@
 .site-footer {
     background: var(--teal-900);
     color: var(--white);
-    border-radius: 14px 14px 0 0;
-    margin-top: 40px;
+    border-radius: 34px 34px 0 0;
+    margin-top: 30px;
+    
 }
 
 .footer-main {
     display: grid;
     grid-template-columns: 1.3fr 1.6fr 1.1fr;
     align-items: start;
-    gap: 20px;
+    gap: 30px;
     max-width: 1366px;
     margin: 0 auto;
-    padding: 30px var(--container-pad) 28px;
+    padding: 20px var(--container-pad) 10px;
 }
 
 .footer-brand .brand {
@@ -302,24 +305,24 @@
 }
 
 .footer-info {
-    padding-top: 18px;
+    padding-top: 10px;
 }
 
 .footer-info .footer-tagline {
-    font-size: 1.7rem;
+    font-size: 1.5rem;
     font-style: italic;
     font-weight: 500;
     line-height: 1.2;
 }
 
 .footer-info p {
-    margin-top: 22px;
+    margin-top: 10px;
     font-size: .72rem;
     font-style: italic;
     letter-spacing: 4px;
     line-height: 1.3;
     max-width: 240px;
-    margin-left: 28px;
+    margin-left: 58px;
 }
 
 .footer-bottom {
@@ -331,7 +334,7 @@
 }
 
 /* ---------- RESPONSIF ---------- */
-@media (max-width: 1024px) {
+@media (max-width: 750px) {
     .brand-name { font-size: 2.2rem; }
     .header-tagline { font-size: 1.4rem; }
     .nav-list { gap: 30px; }
@@ -343,27 +346,38 @@
     .footer-info p { margin-left: 0; }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 650px) {
     :root { --container-pad: 16px; }
 
-    .header-top { flex-direction: column; align-items: flex-start; gap: 8px; }
-    .brand-logo { width: 64px; height: 64px; }
+    /* ---------- VERSI LEBIH KECIL (desktop) ---------- */
+@media (min-width: 600px) {
+
+    /* Header */
+    .header-top { padding: 8px var(--container-pad); }
+    .brand { gap: 14px; }
+    .brand-logo { width: 56px; height: 56px; }
     .brand-name { font-size: 1.7rem; }
-    .header-tagline { font-size: 1.1rem; max-width: none; }
+    .header-tagline { font-size: 1.05rem; max-width: 220px; }
 
-    .nav-inner { flex-wrap: wrap; }
-    .nav-toggle { display: block; margin-left: auto; }
-    .nav-menu { display: none; width: 100%; padding-bottom: 12px; }
-    .nav-menu.open { display: block; }
-    .nav-list { flex-direction: column; align-items: flex-start; gap: 0; }
-    .nav-list a { padding: 10px 0; font-size: 1.2rem; }
+    /* Navbar */
+    .nav-list { gap: 32px; }
+    .nav-list.nav-auth { gap: 18px; }
+    .nav-list a { padding: 10px 0; font-size: 1rem; }
 
-    .slider-btn { width: 44px; height: 44px; font-size: 1.2rem; }
-    .slider-btn.prev { left: 10px; }
-    .slider-btn.next { right: 10px; }
+    /* Slider */
+    .slider { margin-top: 20px; border-radius: 14px; aspect-ratio: 1306 / 480; }
+    .slider-btn { width: 44px; height: 44px; font-size: 1.1rem; }
+    .slider-btn.prev { left: 16px; }
+    .slider-btn.next { right: 16px; }
 
-    .section-title { font-size: 2.2rem; margin: 28px 0 20px; }
-    .arsip-grid { grid-template-columns: repeat(2, 1fr); }
+    /* Arsip */
+    .section-title { font-size: 2rem; margin: 26px 0 18px; }
+    .arsip-grid { max-width: 900px; gap: 28px; }
+    .arsip { padding-bottom: 40px; }
 
-    .footer-menu-wrap { flex-direction: column; gap: 20px; }
+    /* Footer */
+    .footer-brand .brand-logo { width: 52px; height: 52px; }
+    .footer-brand .brand-name { font-size: 1.4rem; }
+    .social-links { font-size: 1.4rem; gap: 16px; }
+}
 }
