@@ -220,7 +220,7 @@
     background: var(--teal-900);
     color: var(--white);
     border-radius: 34px 34px 0 0;
-    margin-top: 30px;
+    margin-top: 40px;
     
 }
 
@@ -239,8 +239,8 @@
 }
 
 .footer-brand .brand-logo {
-    width: 40px;
-    height: 40px;
+    width: 54px;
+    height: 54px;
 }
 
 .footer-brand .brand-name {
@@ -310,7 +310,7 @@
 }
 
 .footer-info .footer-tagline {
-    font-size: .9rem;
+    font-size: 1.5rem;
     font-style: italic;
     font-weight: 500;
     line-height: 1.2;
