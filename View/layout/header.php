@@ -6,9 +6,11 @@
  *   $activePage => 'beranda' | 'produk' | 'pesanan' | 'tentang'
  *   $isLoggedIn => bool (opsional)
  */
+require_once __DIR__ . '/../../Config/helpers.php';
+
 $title      = $title ?? 'Air_Advinterior';
 $activePage = $activePage ?? '';
-$isLoggedIn = $isLoggedIn ?? false;
+$isLoggedIn = $isLoggedIn ?? !empty($_SESSION['user_id']);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -19,6 +21,7 @@ $isLoggedIn = $isLoggedIn ?? false;
 
     <link rel="stylesheet" href="<?= BASE_URL ?>/Asset/CSS/style.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/Asset/CSS/front_style.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/Asset/CSS/front_pages.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>

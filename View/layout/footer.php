@@ -18,7 +18,7 @@
             </div>
         </div>
 
-        <!-- Kolom 2: menu + tombol auth -->
+        <!-- Kolom 2: menu + tombol auth (tombol hanya tampil jika belum login) -->
         <div class="footer-menu-wrap">
             <div class="footer-menu">
                 <h4>Menu</h4>
@@ -27,15 +27,17 @@
                 <a href="<?= BASE_URL ?>/pesanan">Pesanan</a>
                 <a href="<?= BASE_URL ?>/tentang-kami">Tentang Kami</a>
             </div>
-            <div class="footer-auth">
-                <a href="<?= BASE_URL ?>/login" class="btn btn-teal">Login</a>
-                <a href="<?= BASE_URL ?>/register" class="btn btn-teal">Daftar</a>
-            </div>
+            <?php if (empty($isLoggedIn)): ?>
+                <div class="footer-auth">
+                    <a href="<?= BASE_URL ?>/login" class="btn btn-teal">Login</a>
+                    <a href="<?= BASE_URL ?>/register" class="btn btn-teal">Daftar</a>
+                </div>
+            <?php endif; ?>
         </div>
 
         <!-- Kolom 3: tagline -->
         <div class="footer-info">
-            <p class="footer-tagline">Jasa Desain Grafis<br>dan Percetakan</p>
+            <p class="footer-tagline">Jasa Desain Grafis dan Percetakan</p>
             <p>Menyediakan berbagai layanan dan produk di bidang percetakan yang berkualitas dan terpercaya</p>
         </div>
     </div>
@@ -47,5 +49,6 @@
 </footer>
 
 <script src="<?= BASE_URL ?>/Asset/JS/slider.js"></script>
+<script src="<?= BASE_URL ?>/Asset/JS/halaman.js"></script>
 </body>
 </html>
