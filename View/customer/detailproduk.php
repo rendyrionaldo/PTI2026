@@ -1,25 +1,12 @@
 <?php
 /**
  * View/customer/detailproduk.php
- * Data dari ProductController:
+ * Data dari ProductController@detail:
  *   $product => ['id', 'nama', 'harga', 'gambar', 'deskripsi'] atau null jika tidak ada
- * Jika belum dikirim controller, dipakai data contoh (hapus setelah controller siap).
  */
 $title      = 'Detail Produk';
 $activePage = 'produk';
-
-if (!isset($product)) {
-    $contoh = [
-        1 => ['id' => 1, 'nama' => 'Kartu Nama',          'harga' => 45000,  'gambar' => '', 'deskripsi' => 'Kartu nama dicetak di kertas art carton 260 gsm dengan hasil tajam dan warna rata. Harga untuk satu box isi 100 lembar. Tersedia laminasi doff atau glossy.'],
-        2 => ['id' => 2, 'nama' => 'Spanduk Vinyl',       'harga' => 35000,  'gambar' => '', 'deskripsi' => 'Spanduk vinyl outdoor tahan hujan dan panas, sudah termasuk mata ayam di tiap sudut. Harga per meter persegi.'],
-        3 => ['id' => 3, 'nama' => 'Brosur A5',           'harga' => 120000, 'gambar' => '', 'deskripsi' => 'Brosur A5 cetak dua sisi di kertas art paper 150 gsm. Harga untuk 100 lembar.'],
-        4 => ['id' => 4, 'nama' => 'Stiker Label',        'harga' => 25000,  'gambar' => '', 'deskripsi' => 'Stiker label potong sesuai bentuk, bahan vinyl tahan air. Harga per lembar A4.'],
-        5 => ['id' => 5, 'nama' => 'Undangan Pernikahan', 'harga' => 3500,   'gambar' => '', 'deskripsi' => 'Undangan cetak dengan pilihan kertas dan finishing. Harga per lembar, minimal pemesanan 100 lembar.'],
-        6 => ['id' => 6, 'nama' => 'Sablon Kaos',         'harga' => 85000,  'gambar' => '', 'deskripsi' => 'Sablon plastisol pada kaos cotton combed 30s. Harga per potong, sudah termasuk satu desain.'],
-    ];
-    $id      = (int) ($_GET['id'] ?? 1);
-    $product = $contoh[$id] ?? null;
-}
+$product    = $product ?? null;
 
 require __DIR__ . '/../layout/header.php';
 ?>

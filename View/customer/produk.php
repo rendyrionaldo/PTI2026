@@ -1,24 +1,12 @@
 <?php
 /**
  * View/customer/produk.php
- * Data dari ProductController:
+ * Data dari ProductController@index:
  *   $products => array of ['id', 'nama', 'harga', 'gambar']
- * Jika kosong, dipakai data contoh agar tampilan bisa dilihat (hapus setelah controller siap).
  */
 $title      = 'Produk';
 $activePage = 'produk';
 $products   = $products ?? [];
-
-if (empty($products)) {
-    $products = [
-        ['id' => 1, 'nama' => 'Kartu Nama',          'harga' => 45000,  'gambar' => ''],
-        ['id' => 2, 'nama' => 'Spanduk Vinyl',       'harga' => 35000,  'gambar' => ''],
-        ['id' => 3, 'nama' => 'Brosur A5',           'harga' => 120000, 'gambar' => ''],
-        ['id' => 4, 'nama' => 'Stiker Label',        'harga' => 25000,  'gambar' => ''],
-        ['id' => 5, 'nama' => 'Undangan Pernikahan', 'harga' => 3500,   'gambar' => ''],
-        ['id' => 6, 'nama' => 'Sablon Kaos',         'harga' => 85000,  'gambar' => ''],
-    ];
-}
 
 require __DIR__ . '/../layout/header.php';
 ?>
@@ -37,6 +25,12 @@ require __DIR__ . '/../layout/header.php';
         </label>
     </div>
 
+    <?php if (empty($products)): ?>
+        <div class="panel kosong-besar">
+            <h2 class="judul-halaman">Belum ada produk</h2>
+            <p class="sub">Produk akan tampil di sini setelah ditambahkan oleh admin.</p>
+        </div>
+    <?php else: ?>
     <div class="grid-produk">
         <?php foreach ($products as $p):
             $detail = url('/produk/detail?id=' . (int) $p['id']); ?>
@@ -56,6 +50,7 @@ require __DIR__ . '/../layout/header.php';
     </div>
 
     <p class="kosong" id="kosongProduk" hidden>Tidak ada produk yang cocok. Coba kata kunci lain.</p>
+    <?php endif; ?>
 </div>
 
 <?php require __DIR__ . '/../layout/footer.php'; ?>

@@ -7,8 +7,8 @@
 return [
     'GET' => [
         '/'       => 'customer/beranda.php',
-        '/produk'        => 'customer/produk.php',
-        '/produk/detail' => 'customer/detailproduk.php',
+        '/produk'        => 'ProductController@index',
+        '/produk/detail' => 'ProductController@detail',
         '/pesanan'       => 'customer/pesanan.php',
         '/pesanan/edit'  => 'customer/editpesanan.php',
         '/pembayaran'    => 'customer/pembayaran.php',

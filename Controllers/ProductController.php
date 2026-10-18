@@ -16,6 +16,48 @@ class ProductController
     }
 
     /* =====================================================
+     * CUSTOMER - KATALOG PRODUK
+     * ===================================================== */
+    public function index(): void
+    {
+        $rows = $this->products->semua();
+
+        // Sesuaikan nama kolom database dengan kontrak view customer.
+        $products = array_map(static function (array $p): array {
+            return [
+                'id'        => (int) $p['id_produk'],
+                'nama'      => (string) $p['nama_produk'],
+                'harga'     => (int) $p['harga'],
+                'gambar'    => $p['gambar'] !== null ? (string) $p['gambar'] : '',
+                'deskripsi' => (string) ($p['deskripsi'] ?? ''),
+            ];
+        }, $rows);
+
+        require VIEW_PATH . 'customer/produk.php';
+    }
+
+    /* =====================================================
+     * CUSTOMER - DETAIL PRODUK
+     * ===================================================== */
+    public function detail(): void
+    {
+        $row = $this->products->cari((int) ($_GET['id'] ?? 0));
+
+        $product = null;
+        if ($row) {
+            $product = [
+                'id'        => (int) $row['id_produk'],
+                'nama'      => (string) $row['nama_produk'],
+                'harga'     => (int) $row['harga'],
+                'gambar'    => $row['gambar'] !== null ? (string) $row['gambar'] : '',
+                'deskripsi' => (string) ($row['deskripsi'] ?? ''),
+            ];
+        }
+
+        require VIEW_PATH . 'customer/detailproduk.php';
+    }
+
+    /* =====================================================
      * ADMIN - DAFTAR PRODUK
      * ===================================================== */
     public function adminIndex(): void
