@@ -1,7 +1,7 @@
 <?php
 /**
- * Public/app.php - Front Controller sementara.
- * Isi sama dengan index.php; dipakai selama index.php terkunci proses editor.
+ * Public/app.php - Front Controller
+ * Semua request masuk lewat sini, lalu diarahkan sesuai Routes/web.php.
  */
 
 session_start();

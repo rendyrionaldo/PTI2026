@@ -1,4 +1,4 @@
-DirectoryIndex app.php index.php
+DirectoryIndex app.php
 
 RewriteEngine On
 RewriteCond %{REQUEST_FILENAME} !-f

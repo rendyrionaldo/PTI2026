@@ -64,6 +64,23 @@ function wajib_login(): void
     }
 }
 
+/** Halaman admin hanya untuk user dengan role Admin. */
+function wajib_admin(): void
+{
+    if (empty($_SESSION['user_id'])) {
+        $_SESSION['kembali_ke']  = $_SERVER['REQUEST_URI'];
+        $_SESSION['flash_error'] = 'Login sebagai admin untuk membuka halaman ini.';
+        header('Location: ' . BASE_URL . '/login');
+        exit;
+    }
+
+    if (($_SESSION['role'] ?? '') !== 'Admin') {
+        $_SESSION['flash_error'] = 'Akun ini tidak memiliki akses ke halaman admin.';
+        header('Location: ' . BASE_URL . '/login');
+        exit;
+    }
+}
+
 /** Label dan kelas lencana untuk sebuah status. */
 function lencana_status(string $status): array
 {

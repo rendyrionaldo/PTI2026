@@ -18,6 +18,12 @@ return [
         '/ubah-password' => 'auth/ubahpassword.php',
         '/register/verifikasi'      => 'auth/verifikasi_otp.php',
         '/ubah-password/verifikasi' => 'auth/verifikasi_otp.php',
+
+        // Admin - Produk
+        '/admin/produk'        => 'ProductController@adminIndex',
+        '/admin/produk/tambah' => 'ProductController@create',
+        '/admin/produk/edit'   => 'ProductController@edit',
+        '/admin/produk/hapus'  => 'ProductController@hapus',
     ],
     'POST' => [
         '/login'            => 'AuthController@login',
@@ -25,6 +31,11 @@ return [
         '/ubah-password'    => 'AuthController@ubahPassword',
         '/verifikasi-otp'   => 'AuthController@verifikasiOtp',
         '/kirim-ulang-otp'  => 'AuthController@kirimUlangOtp',
+
+        // Admin - Produk
+        '/admin/produk/simpan'  => 'ProductController@store',
+        '/admin/produk/update'  => 'ProductController@update',
+        '/admin/produk/destroy' => 'ProductController@destroy',
 
         // Menunggu controller pesanan & pembayaran dibuat
         // '/pesanan/buat'     => 'OrderController@store',

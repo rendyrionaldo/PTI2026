@@ -292,7 +292,12 @@ class AuthController
         $_SESSION['username'] = (string) $user['username'];
         $_SESSION['role']     = (string) $user['role'];
 
-        $tujuan = $_SESSION['kembali_ke'] ?? (BASE_URL . '/');
+        // Admin langsung masuk ke halaman backend; customer ke beranda.
+        $bawaan = strtolower((string) $user['role']) === 'admin'
+            ? BASE_URL . '/admin/produk'
+            : BASE_URL . '/';
+
+        $tujuan = $_SESSION['kembali_ke'] ?? $bawaan;
         unset($_SESSION['kembali_ke']);
 
         header('Location: ' . $tujuan);
