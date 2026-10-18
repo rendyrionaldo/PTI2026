@@ -22,7 +22,7 @@ require __DIR__ . '/../layout/header.php';
 <section class="auth-wrap">
     <div class="panel auth-kartu">
         <h1 class="auth-judul">Ubah password</h1>
-        <p class="auth-sub">Masukkan username dan password baru untuk akunmu.</p>
+        <p class="auth-sub">Masukkan username dan password baru. Kode OTP akan dikirim ke email terdaftar sebelum password diubah.</p>
 
         <?php if ($error): ?>
             <div class="pesan pesan-error" role="alert"><?= e($error) ?></div>
@@ -56,7 +56,7 @@ require __DIR__ . '/../layout/header.php';
                        minlength="6" autocomplete="new-password" required>
             </div>
 
-            <button type="submit" class="tombol tombol-utama tombol-penuh">Simpan password baru</button>
+            <button type="submit" class="tombol tombol-utama tombol-penuh">Kirim kode OTP</button>
         </form>
 
         <p class="auth-tautan">

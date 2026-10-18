@@ -9,7 +9,8 @@ $title      = 'Login';
 $activePage = '';
 // Pesan dari wajib_login() (mis. "Login dulu ...") dibaca sekali lalu dihapus
 $error      = $error ?? ($_SESSION['flash_error'] ?? null);
-unset($_SESSION['flash_error']);
+$sukses     = $sukses ?? ($_SESSION['flash_ok'] ?? null);
+unset($_SESSION['flash_error'], $_SESSION['flash_ok']);
 $old        = $old ?? [];
 
 require __DIR__ . '/../layout/header.php';
@@ -19,6 +20,10 @@ require __DIR__ . '/../layout/header.php';
     <div class="panel auth-kartu">
         <h1 class="auth-judul">Login</h1>
         <p class="auth-sub">Masuk untuk memesan dan memantau pesananmu.</p>
+
+        <?php if ($sukses): ?>
+            <div class="pesan pesan-ok" role="status"><?= e($sukses) ?></div>
+        <?php endif; ?>
 
         <?php if ($error): ?>
             <div class="pesan pesan-error" role="alert"><?= e($error) ?></div>

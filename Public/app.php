@@ -1,12 +1,12 @@
 <?php
 /**
- * Public/index.php - Front Controller
- * Semua request masuk lewat sini, lalu diarahkan sesuai Routes/web.php.
+ * Public/app.php - Front Controller sementara.
+ * Isi sama dengan index.php; dipakai selama index.php terkunci proses editor.
  */
 
 session_start();
 
-// Folder tempat index.php berada, mis. "/air-advinterior/Public"
+// Folder tempat app.php berada, mis. "/PTI2026/Public"
 define('BASE_URL', rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\'));
 
 // Lokasi folder (sesuaikan jika nama folder di proyek berbeda)

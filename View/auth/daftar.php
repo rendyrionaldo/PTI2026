@@ -16,7 +16,7 @@ require __DIR__ . '/../layout/header.php';
 <section class="auth-wrap">
     <div class="panel auth-kartu">
         <h1 class="auth-judul">Daftar</h1>
-        <p class="auth-sub">Buat akun agar bisa memesan produk percetakan.</p>
+        <p class="auth-sub">Buat akun, lalu verifikasi kode OTP yang dikirim ke emailmu.</p>
 
         <?php if ($error): ?>
             <div class="pesan pesan-error" role="alert"><?= e($error) ?></div>
@@ -27,7 +27,15 @@ require __DIR__ . '/../layout/header.php';
                 <label for="username">Username</label>
                 <input class="input" type="text" id="username" name="username"
                        value="<?= e($old['username'] ?? '') ?>"
+                       minlength="3" maxlength="100"
                        autocomplete="username" required autofocus>
+            </div>
+
+            <div class="field">
+                <label for="email">Email</label>
+                <input class="input" type="email" id="email" name="email"
+                       value="<?= e($old['email'] ?? '') ?>"
+                       maxlength="100" autocomplete="email" required>
             </div>
 
             <div class="field">
