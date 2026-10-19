@@ -294,7 +294,7 @@ class AuthController
 
         // Admin langsung masuk ke halaman backend; customer ke beranda.
         $bawaan = strtolower((string) $user['role']) === 'admin'
-            ? BASE_URL . '/admin/produk'
+            ? BASE_URL . '/admin/dashboard'
             : BASE_URL . '/';
 
         $tujuan = $_SESSION['kembali_ke'] ?? $bawaan;

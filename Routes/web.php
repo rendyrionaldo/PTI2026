@@ -19,7 +19,9 @@ return [
         '/register/verifikasi'      => 'auth/verifikasi_otp.php',
         '/ubah-password/verifikasi' => 'auth/verifikasi_otp.php',
 
-        // Admin - Produk
+        // Admin
+        '/admin'               => 'DashboardController@index',
+        '/admin/dashboard'     => 'DashboardController@index',
         '/admin/produk'        => 'ProductController@adminIndex',
         '/admin/produk/tambah' => 'ProductController@create',
         '/admin/produk/edit'   => 'ProductController@edit',

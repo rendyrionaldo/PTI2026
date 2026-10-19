@@ -19,7 +19,7 @@ $flashError = $_SESSION['flash_error'] ?? null;
 unset($_SESSION['flash_ok'], $_SESSION['flash_error']);
 
 $menu = [
-    'dashboard'  => ['Dashboard',      '#',                        'fa-solid fa-gauge-high',   false],
+    'dashboard'  => ['Dashboard',      url('/admin/dashboard'),     'fa-solid fa-gauge-high',   true],
     'produk'     => ['Produk',         url('/admin/produk'),       'fa-solid fa-box-open',     true],
     'admin'      => ['Admin',          '#',                        'fa-solid fa-user-shield',  false],
     'pesanan'    => ['Pesanan',        '#',                        'fa-solid fa-receipt',      false],
@@ -42,7 +42,7 @@ $menu = [
 <body class="admin-body">
 
 <header class="admin-topbar">
-    <a class="admin-brand" href="<?= url('/admin/produk') ?>">
+    <a class="admin-brand" href="<?= url('/admin/dashboard') ?>">
         <span class="brand-badge">AR</span>
         <span class="brand-text">Air_Advinterior</span>
     </a>
