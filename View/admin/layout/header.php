@@ -24,7 +24,7 @@ $menu = [
     'admin'      => ['Admin',          '#',                        'fa-solid fa-user-shield',  false],
     'pesanan'    => ['Pesanan',        '#',                        'fa-solid fa-receipt',      false],
     'pembayaran' => ['Pembayaran',     '#',                        'fa-solid fa-credit-card',  false],
-    'banner'     => ['Carousel Banner','#',                        'fa-solid fa-images',       false],
+    'banner'     => ['Carousel Banner',url('/admin/banner'),      'fa-solid fa-images',       true],
     'tentang'    => ['Tentang Adv',    '#',                        'fa-solid fa-circle-info',  false],
     'video'      => ['Vidio',          '#',                        'fa-solid fa-video',        false],
 ];

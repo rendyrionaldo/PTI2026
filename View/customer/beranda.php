@@ -9,7 +9,11 @@
 $title      = 'Beranda';
 $activePage = 'beranda';
 
-$banners = is_array($banners ?? null) ? $banners : [];
+$banners = is_array($banners ?? null)
+    ? array_values(array_filter($banners, static function ($item) {
+        return is_array($item) && !empty($item['gambar']);
+    }))
+    : [];
 $arsip   = is_array($arsip ?? null)
     ? array_values(array_filter($arsip, static function ($item) { return is_array($item) && !empty($item['video']); }))
     : [];
@@ -34,8 +38,7 @@ require __DIR__ . '/../layout/header.php';
 
     <div class="banner-shade" aria-hidden="true"></div>
     <div class="banner-welcome">
-        <span>Air_Advinterior</span>
-        <h1>Selamat datang di Air_Advinterior</h1>
+        <p>Selamat datang di <span>Air_Advinterior</span></p>
     </div>
 
     <?php if (count($banners) > 1): ?>
