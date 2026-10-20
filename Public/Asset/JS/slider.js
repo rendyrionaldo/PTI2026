@@ -6,7 +6,10 @@ document.addEventListener('DOMContentLoaded', function () {
     var menu = document.querySelector('.nav-menu');
     if (toggle && menu) {
         toggle.addEventListener('click', function () {
-            menu.classList.toggle('open');
+            var isOpen = menu.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', String(isOpen));
+            toggle.setAttribute('aria-label', isOpen ? 'Tutup menu' : 'Buka menu');
+            toggle.querySelector('i').className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
         });
     }
 
@@ -17,6 +20,10 @@ document.addEventListener('DOMContentLoaded', function () {
     var track = slider.querySelector('.slider-track');
     var slides = slider.querySelectorAll('.slide');
     var dotsWrap = slider.querySelector('.slider-dots');
+    var previous = slider.querySelector('.prev');
+    var next = slider.querySelector('.next');
+    if (slides.length < 2 || !dotsWrap || !previous || !next) return;
+
     var index = 0;
     var timer = null;
 
@@ -39,8 +46,8 @@ document.addEventListener('DOMContentLoaded', function () {
         timer = setInterval(function () { goTo(index + 1); }, 5000);
     }
 
-    slider.querySelector('.prev').addEventListener('click', function () { goTo(index - 1); restart(); });
-    slider.querySelector('.next').addEventListener('click', function () { goTo(index + 1); restart(); });
+    previous.addEventListener('click', function () { goTo(index - 1); restart(); });
+    next.addEventListener('click', function () { goTo(index + 1); restart(); });
 
     goTo(0);
     restart();

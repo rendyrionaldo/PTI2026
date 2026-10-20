@@ -43,17 +43,6 @@ function tampil_gambar(?string $file, string $alt = ''): string
     return '<img src="' . e($src) . '" alt="' . e($alt) . '" loading="lazy" onerror="this.remove()">' . $ikon;
 }
 
-/** Urutan tahap sebuah pesanan (kunci => label). */
-function tahap_pesanan(): array
-{
-    return [
-        'menunggu_pembayaran' => 'Menunggu pembayaran',
-        'menunggu_verifikasi' => 'Menunggu verifikasi',
-        'dikerjakan'          => 'Sedang dikerjakan',
-        'selesai'             => 'Selesai',
-    ];
-}
-
 function wajib_login(): void
 {
     if (empty($_SESSION['user_id'])) {

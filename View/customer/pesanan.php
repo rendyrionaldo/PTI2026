@@ -22,8 +22,6 @@ if (empty($orders)) {
     ];
 }
 
-$tahap = tahap_pesanan();
-
 require __DIR__ . '/../layout/header.php';
 ?>
 
@@ -42,9 +40,11 @@ require __DIR__ . '/../layout/header.php';
     <?php else: ?>
     <div class="daftar-pesanan">
         <?php foreach ($orders as $o):
-            [$labelStatus, $kelasStatus] = lencana_status($o['status']);
-            $urutan  = array_keys($tahap);
-            $posisi  = array_search($o['status'], $urutan, true); ?>
+            [$labelStatus] = lencana_status($o['status']);
+            $sudahDibayar = in_array($o['status'], ['menunggu_verifikasi', 'dikerjakan', 'selesai'], true);
+            $dibatalkan = $o['status'] === 'dibatalkan';
+            $labelPembayaran = $dibatalkan ? 'Dibatalkan' : ($sudahDibayar ? 'Sudah dibayar' : 'Belum dibayar');
+            $kelasPembayaran = $dibatalkan ? 'status-batal' : ($sudahDibayar ? 'status-lunas' : 'status-belum'); ?>
             <article class="pesanan-kartu">
                 <div class="pesanan-atas">
                     <div class="pesanan-thumb"><?= tampil_gambar($o['gambar'], $o['produk']) ?></div>
@@ -52,7 +52,13 @@ require __DIR__ . '/../layout/header.php';
                     <div>
                         <h2 class="pesanan-nama"><?= e($o['produk']) ?></h2>
                         <p class="pesanan-nomor">Pesanan #<?= (int) $o['id'] ?> &middot; <?= (int) $o['jumlah'] ?> pcs</p>
-                        <p style="margin-top:8px"><span class="lencana <?= $kelasStatus ?>"><?= e($labelStatus) ?></span></p>
+                        <p class="pesanan-status">
+                            <span class="status-pembayaran <?= $kelasPembayaran ?>" role="status">
+                                <i class="fa-solid <?= $dibatalkan ? 'fa-ban' : ($sudahDibayar ? 'fa-circle-check' : 'fa-clock') ?>" aria-hidden="true"></i>
+                                <?= e($labelPembayaran) ?>
+                            </span>
+                            <span class="pesanan-tahap">Status pesanan: <?= e($labelStatus) ?></span>
+                        </p>
 
                         <?php if (!empty($o['catatan'])): ?>
                             <p class="pesanan-catatan"><?= e($o['catatan']) ?></p>
@@ -77,18 +83,6 @@ require __DIR__ . '/../layout/header.php';
                         <?= rupiah($o['total']) ?>
                     </div>
                 </div>
-
-                <?php if ($posisi !== false): ?>
-                    <ol class="tahap" aria-label="Tahap pesanan">
-                        <?php foreach ($urutan as $i => $kunci):
-                            $kelas = $i < $posisi ? 'lewat' : ($i === $posisi ? 'sekarang' : '');
-                            if ($i === $posisi && $o['status'] === 'selesai') { $kelas .= ' tuntas'; } ?>
-                            <li class="<?= $kelas ?>"<?= $i === $posisi ? ' aria-current="step"' : '' ?>><?= e($tahap[$kunci]) ?></li>
-                        <?php endforeach; ?>
-                    </ol>
-                <?php else: ?>
-                    <div class="pesanan-batal">Pesanan ini dibatalkan.</div>
-                <?php endif; ?>
 
                 <?php if (boleh('bayar', $o['status']) || boleh('edit', $o['status']) || boleh('batalkan', $o['status'])): ?>
                     <div class="pesanan-bawah">

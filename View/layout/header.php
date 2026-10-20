@@ -29,7 +29,9 @@ $isLoggedIn = $isLoggedIn ?? !empty($_SESSION['user_id']);
 <header class="site-header">
     <div class="header-top">
         <a href="<?= BASE_URL ?>/" class="brand">
-            <img class="brand-logo" src="<?= BASE_URL ?>/Asset/Gambar/logo.png" alt="Logo Air_Advinterior">
+            <span class="brand-mark" aria-hidden="true">
+                <img class="brand-logo" src="<?= BASE_URL ?>/Asset/Gambar/logo.png" alt="" onerror="this.hidden = true">
+            </span>
             <span class="brand-name">Air_Advinterior</span>
         </a>
         <p class="header-tagline">Jasa Desain Grafis dan Percetakan</p>
