@@ -3,8 +3,7 @@
  * View/customer/beranda.php
  * Data dari controller:
  *   $banners => array of ['gambar' => 'banner1.jpg', 'judul' => '...']
- *   $arsip   => array of ['video' => 'video.mp4', 'judul' => '...', 'deskripsi' => '...']
- * Video arsip disimpan sebagai berkas upload; controller video menyusul.
+ *   $arsip   => active videos with ['url', 'url_langsung', 'judul', 'tanggal']
  */
 $title      = 'Beranda';
 $activePage = 'beranda';
@@ -15,7 +14,7 @@ $banners = is_array($banners ?? null)
     }))
     : [];
 $arsip   = is_array($arsip ?? null)
-    ? array_values(array_filter($arsip, static function ($item) { return is_array($item) && !empty($item['video']); }))
+    ? array_values(array_filter($arsip, static function ($item) { return is_array($item) && !empty($item['url']); }))
     : [];
 
 require __DIR__ . '/../layout/header.php';
@@ -67,14 +66,23 @@ require __DIR__ . '/../layout/header.php';
         <div class="arsip-grid">
             <?php foreach ($arsip as $a): ?>
                 <article class="arsip-card">
-                    <video controls preload="metadata">
-                        <source src="<?= e(upload_url($a['video'])) ?>">
-                        Browser Anda tidak mendukung pemutar video.
-                    </video>
+                    <?php if (!empty($a['url_langsung'])): ?>
+                        <video controls preload="metadata" playsinline>
+                            <source src="<?= e($a['url']) ?>">
+                            Browser Anda tidak mendukung pemutar video.
+                        </video>
+                    <?php else: ?>
+                        <iframe src="<?= e($a['url']) ?>"
+                                title="<?= e($a['judul'] ?? 'Video promosi') ?>"
+                                loading="lazy"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                allowfullscreen></iframe>
+                    <?php endif; ?>
                     <div class="arsip-copy">
                         <span class="arsip-label"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i> Konten promosi</span>
                         <h3><?= e($a['judul'] ?? 'Video promosi') ?></h3>
-                        <p><?= e($a['deskripsi'] ?? 'Tonton video promosi kami untuk melihat contoh produk, layanan, dan inspirasi desain cetak.') ?></p>
+                        <p>Tonton video promosi kami untuk melihat contoh produk, layanan, dan inspirasi desain cetak.</p>
                     </div>
                 </article>
             <?php endforeach; ?>

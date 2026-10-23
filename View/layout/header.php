@@ -11,6 +11,9 @@ require_once __DIR__ . '/../../Config/helpers.php';
 $title      = $title ?? 'Air_Advinterior';
 $activePage = $activePage ?? '';
 $isLoggedIn = $isLoggedIn ?? !empty($_SESSION['user_id']);
+$flashOk    = $_SESSION['flash_ok'] ?? null;
+$flashError = $_SESSION['flash_error'] ?? null;
+unset($_SESSION['flash_ok'], $_SESSION['flash_error']);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -41,3 +44,10 @@ $isLoggedIn = $isLoggedIn ?? !empty($_SESSION['user_id']);
 </header>
 
 <main>
+    <?php if ($flashOk || $flashError): ?>
+        <div class="flash-message <?= $flashError ? 'flash-message-error' : 'flash-message-ok' ?>"
+             role="<?= $flashError ? 'alert' : 'status' ?>">
+            <i class="fa-solid <?= $flashError ? 'fa-circle-exclamation' : 'fa-circle-check' ?>" aria-hidden="true"></i>
+            <span><?= e($flashError ?? $flashOk) ?></span>
+        </div>
+    <?php endif; ?>

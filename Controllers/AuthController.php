@@ -291,6 +291,8 @@ class AuthController
         $_SESSION['user_id']  = (int) $user['id'];
         $_SESSION['username'] = (string) $user['username'];
         $_SESSION['role']     = (string) $user['role'];
+        unset($_SESSION['flash_error']);
+        $_SESSION['flash_ok'] = 'Login berhasil. Selamat datang, ' . (string) $user['username'] . '!';
 
         // Admin langsung masuk ke halaman backend; customer ke beranda.
         $bawaan = strtolower((string) $user['role']) === 'admin'

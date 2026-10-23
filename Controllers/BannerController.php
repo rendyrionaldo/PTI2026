@@ -5,6 +5,7 @@
  */
 
 require_once __DIR__ . '/../models/Banner.php';
+require_once __DIR__ . '/../models/Video.php';
 
 class BannerController
 {
@@ -30,6 +31,16 @@ class BannerController
                 'judul'  => (string) $banner['judul_banner'],
             ];
         }, $banners);
+
+        $arsip = array_map(static function (array $video): array {
+            $url = (string) $video['file_video'];
+            return [
+                'judul'        => (string) $video['judul'],
+                'url'          => Video::urlSematan($url),
+                'url_langsung' => Video::urlBerkasLangsung($url),
+                'tanggal'      => $video['tanggal'],
+            ];
+        }, (new Video())->semua(true));
 
         require VIEW_PATH . 'customer/beranda.php';
     }
