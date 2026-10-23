@@ -43,12 +43,19 @@ function tampil_gambar(?string $file, string $alt = ''): string
     return '<img src="' . e($src) . '" alt="' . e($alt) . '" loading="lazy" onerror="this.remove()">' . $ikon;
 }
 
-function wajib_login(): void
+function wajib_customer(): void
 {
     if (empty($_SESSION['user_id'])) {
         $_SESSION['kembali_ke']  = $_SERVER['REQUEST_URI'];
         $_SESSION['flash_error'] = 'Login dulu untuk melihat pesanan dan membuat pesanan.';
         header('Location: ' . BASE_URL . '/login');
+        exit;
+    }
+
+    if (($_SESSION['role'] ?? '') !== 'Customer') {
+        unset($_SESSION['kembali_ke']);
+        $_SESSION['flash_error'] = 'Akun Admin tidak dapat mengakses pesanan customer.';
+        header('Location: ' . BASE_URL . '/admin/dashboard');
         exit;
     }
 }

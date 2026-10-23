@@ -294,12 +294,10 @@ class AuthController
         unset($_SESSION['flash_error']);
         $_SESSION['flash_ok'] = 'Login berhasil. Selamat datang, ' . (string) $user['username'] . '!';
 
-        // Admin langsung masuk ke halaman backend; customer ke beranda.
-        $bawaan = strtolower((string) $user['role']) === 'admin'
-            ? BASE_URL . '/admin/dashboard'
-            : BASE_URL . '/';
-
-        $tujuan = $_SESSION['kembali_ke'] ?? $bawaan;
+        // Admin selalu masuk backend; customer dapat kembali ke halaman yang diminta.
+        $isAdmin = strtolower((string) $user['role']) === 'admin';
+        $bawaan = $isAdmin ? BASE_URL . '/admin/dashboard' : BASE_URL . '/';
+        $tujuan = $isAdmin ? $bawaan : ($_SESSION['kembali_ke'] ?? $bawaan);
         unset($_SESSION['kembali_ke']);
 
         header('Location: ' . $tujuan);

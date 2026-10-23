@@ -37,7 +37,7 @@ $perluLogin = [
 ];
 
 if (in_array($path, $perluLogin, true)) {
-    wajib_login();
+    wajib_customer();
 }
 
 // Ambil daftar route dari file Routes/web.php
