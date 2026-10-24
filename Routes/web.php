@@ -34,6 +34,10 @@ return [
         '/admin/vidio/tambah'   => 'VideoController@create',
         '/admin/vidio/edit'     => 'VideoController@edit',
         '/admin/vidio/hapus'    => 'VideoController@hapus',
+        '/admin/admin'          => 'AdminController@adminIndex',
+        '/admin/admin/tambah'   => 'AdminController@create',
+        '/admin/admin/edit'     => 'AdminController@edit',
+        '/admin/admin/hapus'    => 'AdminController@hapus',
     ],
     'POST' => [
         '/login'            => 'AuthController@login',
