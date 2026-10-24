@@ -7,7 +7,7 @@
  */
 $title      = 'Login';
 $activePage = '';
-// Pesan dari wajib_login() (mis. "Login dulu ...") dibaca sekali lalu dihapus
+// Pesan akses halaman customer dibaca sekali lalu dihapus.
 $error      = $error ?? ($_SESSION['flash_error'] ?? null);
 $sukses     = $sukses ?? ($_SESSION['flash_ok'] ?? null);
 unset($_SESSION['flash_error'], $_SESSION['flash_ok']);

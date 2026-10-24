@@ -11,6 +11,9 @@ require_once __DIR__ . '/../../Config/helpers.php';
 $title      = $title ?? 'Air_Advinterior';
 $activePage = $activePage ?? '';
 $isLoggedIn = $isLoggedIn ?? !empty($_SESSION['user_id']);
+$flashOk    = $_SESSION['flash_ok'] ?? null;
+$flashError = $_SESSION['flash_error'] ?? null;
+unset($_SESSION['flash_ok'], $_SESSION['flash_error']);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -29,7 +32,9 @@ $isLoggedIn = $isLoggedIn ?? !empty($_SESSION['user_id']);
 <header class="site-header">
     <div class="header-top">
         <a href="<?= BASE_URL ?>/" class="brand">
-            <img class="brand-logo" src="<?= BASE_URL ?>/Asset/Gambar/logo.png" alt="Logo Air_Advinterior">
+            <span class="brand-mark" aria-hidden="true">
+                <img class="brand-logo" src="<?= BASE_URL ?>/Asset/Gambar/logo.png" alt="" onerror="this.hidden = true">
+            </span>
             <span class="brand-name">Air_Advinterior</span>
         </a>
         <p class="header-tagline">Jasa Desain Grafis dan Percetakan</p>
@@ -39,3 +44,10 @@ $isLoggedIn = $isLoggedIn ?? !empty($_SESSION['user_id']);
 </header>
 
 <main>
+    <?php if ($flashOk || $flashError): ?>
+        <div class="flash-message <?= $flashError ? 'flash-message-error' : 'flash-message-ok' ?>"
+             role="<?= $flashError ? 'alert' : 'status' ?>">
+            <i class="fa-solid <?= $flashError ? 'fa-circle-exclamation' : 'fa-circle-check' ?>" aria-hidden="true"></i>
+            <span><?= e($flashError ?? $flashOk) ?></span>
+        </div>
+    <?php endif; ?>

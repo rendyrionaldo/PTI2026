@@ -6,7 +6,7 @@
 
 return [
     'GET' => [
-        '/'       => 'customer/beranda.php',
+        '/'       => 'BannerController@beranda',
         '/produk'        => 'ProductController@index',
         '/produk/detail' => 'ProductController@detail',
         '/pesanan'       => 'customer/pesanan.php',
@@ -26,6 +26,14 @@ return [
         '/admin/produk/tambah' => 'ProductController@create',
         '/admin/produk/edit'   => 'ProductController@edit',
         '/admin/produk/hapus'  => 'ProductController@hapus',
+        '/admin/banner'        => 'BannerController@adminIndex',
+        '/admin/banner/tambah' => 'BannerController@create',
+        '/admin/banner/edit'   => 'BannerController@edit',
+        '/admin/banner/hapus'  => 'BannerController@hapus',
+        '/admin/vidio'          => 'VideoController@adminIndex',
+        '/admin/vidio/tambah'   => 'VideoController@create',
+        '/admin/vidio/edit'     => 'VideoController@edit',
+        '/admin/vidio/hapus'    => 'VideoController@hapus',
     ],
     'POST' => [
         '/login'            => 'AuthController@login',
@@ -38,6 +46,13 @@ return [
         '/admin/produk/simpan'  => 'ProductController@store',
         '/admin/produk/update'  => 'ProductController@update',
         '/admin/produk/destroy' => 'ProductController@destroy',
+        '/admin/banner/simpan'  => 'BannerController@store',
+        '/admin/banner/update'  => 'BannerController@update',
+        '/admin/banner/destroy' => 'BannerController@destroy',
+        '/admin/vidio/simpan'   => 'VideoController@store',
+        '/admin/vidio/update'   => 'VideoController@update',
+        '/admin/vidio/status'   => 'VideoController@ubahStatus',
+        '/admin/vidio/destroy'  => 'VideoController@destroy',
 
         // Menunggu controller pesanan & pembayaran dibuat
         // '/pesanan/buat'     => 'OrderController@store',

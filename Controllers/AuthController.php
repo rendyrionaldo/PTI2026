@@ -60,8 +60,8 @@ class AuthController
             $error = 'Username harus 3 sampai 100 karakter.';
         } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $error = 'Alamat email tidak valid.';
-        } elseif (strlen($password) < 6) {
-            $error = 'Password minimal 6 karakter.';
+        } elseif (strlen($password) < 8) {
+            $error = 'Password minimal 8 karakter.';
         } elseif ($password !== $konfirmasi) {
             $error = 'Konfirmasi password tidak sama.';
         } elseif ($this->users->cariUsername($username)) {
@@ -291,13 +291,13 @@ class AuthController
         $_SESSION['user_id']  = (int) $user['id'];
         $_SESSION['username'] = (string) $user['username'];
         $_SESSION['role']     = (string) $user['role'];
+        unset($_SESSION['flash_error']);
+        $_SESSION['flash_ok'] = 'Login berhasil. Selamat datang, ' . (string) $user['username'] . '!';
 
-        // Admin langsung masuk ke halaman backend; customer ke beranda.
-        $bawaan = strtolower((string) $user['role']) === 'admin'
-            ? BASE_URL . '/admin/dashboard'
-            : BASE_URL . '/';
-
-        $tujuan = $_SESSION['kembali_ke'] ?? $bawaan;
+        // Admin selalu masuk backend; customer dapat kembali ke halaman yang diminta.
+        $isAdmin = strtolower((string) $user['role']) === 'admin';
+        $bawaan = $isAdmin ? BASE_URL . '/admin/dashboard' : BASE_URL . '/';
+        $tujuan = $isAdmin ? $bawaan : ($_SESSION['kembali_ke'] ?? $bawaan);
         unset($_SESSION['kembali_ke']);
 
         header('Location: ' . $tujuan);

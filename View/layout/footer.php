@@ -2,11 +2,11 @@
 
 <footer class="site-footer">
     <div class="footer-main">
-
-        <!-- Kolom 1: brand + sosial media -->
         <div class="footer-brand">
             <a href="<?= BASE_URL ?>/" class="brand">
-                <img class="brand-logo" src="<?= BASE_URL ?>/Asset/Gambar/logo.png" alt="Logo Air_Advinterior">
+                <span class="brand-mark" aria-hidden="true">
+                    <img class="brand-logo" src="<?= BASE_URL ?>/Asset/Gambar/logo.png" alt="" onerror="this.hidden = true">
+                </span>
                 <span class="brand-name">Air_Advinterior</span>
             </a>
             <p class="follow-label">Follow us :</p>
@@ -18,15 +18,14 @@
             </div>
         </div>
 
-        <!-- Kolom 2: menu + tombol auth (tombol hanya tampil jika belum login) -->
         <div class="footer-menu-wrap">
-            <div class="footer-menu">
+            <nav class="footer-menu" aria-label="Navigasi footer">
                 <h4>Menu</h4>
                 <a href="<?= BASE_URL ?>/">Beranda</a>
                 <a href="<?= BASE_URL ?>/produk">Produk</a>
                 <a href="<?= BASE_URL ?>/pesanan">Pesanan</a>
                 <a href="<?= BASE_URL ?>/tentang-kami">Tentang Kami</a>
-            </div>
+            </nav>
             <?php if (empty($isLoggedIn)): ?>
                 <div class="footer-auth">
                     <a href="<?= BASE_URL ?>/login" class="btn btn-teal">Login</a>
@@ -35,7 +34,6 @@
             <?php endif; ?>
         </div>
 
-        <!-- Kolom 3: tagline -->
         <div class="footer-info">
             <p class="footer-tagline">Jasa Desain Grafis dan Percetakan</p>
             <p>Menyediakan berbagai layanan dan produk di bidang percetakan yang berkualitas dan terpercaya</p>
