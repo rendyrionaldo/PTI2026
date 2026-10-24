@@ -2,6 +2,9 @@
 $title      = 'Video';
 $activePage = 'vidio';
 
+$products = $products ?? [];
+$total    = $total ?? count($products);
+
 require __DIR__ . '/../layout/header.php';
 ?>
 <div class="page-head">
@@ -43,13 +46,11 @@ require __DIR__ . '/../layout/header.php';
                         <th>Judul</th>
                         <th>Link Video</th>
                         <th>Tanggal</th>
-                        <th>Status</th>
                         <th>Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php foreach ($products as $i => $p): ?>
-                        <?php $aktif = (int) $p['status'] === 1; ?>
                         <tr>
                             <td class="col-no"><?= $i + 1 ?></td>
                             <td><div class="desc-cell"><?= e($p['judul']) ?></div></td>
@@ -59,19 +60,8 @@ require __DIR__ . '/../layout/header.php';
                                 </a>
                             </td>
                             <td><?= e(date('d-m-Y', strtotime((string) $p['tanggal']))) ?></td>
-                            <td><?= $aktif ? 'Aktif' : 'Nonaktif' ?></td>
                             <td>
                                 <div class="action-group">
-                                    <form method="post" action="<?= url('/admin/vidio/status') ?>">
-                                        <input type="hidden" name="id_video" value="<?= (int) $p['id_video'] ?>">
-                                        <input type="hidden" name="status" value="<?= $aktif ? '0' : '1' ?>">
-                                        <button class="icon-btn <?= $aktif ? 'icon-btn-delete' : 'icon-btn-edit' ?>"
-                                                type="submit">
-                                            <i class="fa-solid <?= $aktif ? 'fa-toggle-off' : 'fa-toggle-on' ?>"
-                                               aria-hidden="true"></i>
-                                            <?= $aktif ? 'Nonaktifkan' : 'Aktifkan' ?>
-                                        </button>
-                                    </form>
                                     <a class="icon-btn icon-btn-edit"
                                        href="<?= url('/admin/vidio/edit?id=' . (int) $p['id_video']) ?>">
                                         <i class="fa-solid fa-pen" aria-hidden="true"></i>

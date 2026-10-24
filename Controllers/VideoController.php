@@ -84,25 +84,6 @@ class VideoController
         $this->kembali('/admin/vidio');
     }
 
-    public function ubahStatus(): void
-    {
-        wajib_admin();
-        $id = (int) ($_POST['id_video'] ?? 0);
-        $product = $this->videos->cari($id);
-
-        if (!$product) {
-            $_SESSION['flash_error'] = 'Video tidak ditemukan.';
-            $this->kembali('/admin/vidio');
-        }
-
-        $aktif = (string) ($_POST['status'] ?? '') === '1';
-        $this->videos->ubahStatus($id, $aktif);
-        $_SESSION['flash_ok'] = $aktif
-            ? 'Video berhasil diaktifkan dan akan tampil di beranda.'
-            : 'Video berhasil dinonaktifkan dan disembunyikan dari beranda.';
-        $this->kembali('/admin/vidio');
-    }
-
     public function hapus(): void
     {
         wajib_admin();

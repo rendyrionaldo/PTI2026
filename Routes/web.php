@@ -55,7 +55,6 @@ return [
         '/admin/banner/destroy' => 'BannerController@destroy',
         '/admin/vidio/simpan'   => 'VideoController@store',
         '/admin/vidio/update'   => 'VideoController@update',
-        '/admin/vidio/status'   => 'VideoController@ubahStatus',
         '/admin/vidio/destroy'  => 'VideoController@destroy',
 
         // Menunggu controller pesanan & pembayaran dibuat

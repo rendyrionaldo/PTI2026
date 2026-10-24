@@ -13,24 +13,29 @@ class Video
         $this->db = db();
     }
 
-    /** Semua video, terbaru lebih dulu. */
+    /**
+     * Semua video, terbaru lebih dulu.
+     *
+     * Tabel `video_media_sosial` tidak memiliki kolom status, sehingga seluruh
+     * baris dianggap aktif. Parameter $aktifSaja dipertahankan agar pemanggil
+     * lama (mis. BannerController) tetap kompatibel.
+     */
     public function semua(bool $aktifSaja = false): array
     {
-        $sql = 'SELECT id_video, judul, file_video, tanggal, status
-                  FROM video_media_sosial';
-        if ($aktifSaja) {
-            $sql .= ' WHERE status = 1';
-        }
-        $sql .= ' ORDER BY tanggal DESC, id_video DESC';
+        $sql = 'SELECT id_video, judul, file_video, tanggal
+                  FROM video_media_sosial
+              ORDER BY tanggal DESC, id_video DESC';
 
-        return $this->db->query($sql)->fetch_all(MYSQLI_ASSOC);
+        $hasil = $this->db->query($sql);
+
+        return $hasil ? $hasil->fetch_all(MYSQLI_ASSOC) : [];
     }
 
     /** Cari video berdasarkan id_video. */
     public function cari(int $id): ?array
     {
         $stmt = $this->db->prepare(
-            'SELECT id_video, judul, file_video, tanggal, status
+            'SELECT id_video, judul, file_video, tanggal
                FROM video_media_sosial
               WHERE id_video = ?
               LIMIT 1'
@@ -63,18 +68,6 @@ class Video
               WHERE id_video = ?'
         );
         $stmt->bind_param('ssi', $judul, $url, $id);
-
-        return $stmt->execute();
-    }
-
-    /** Aktifkan atau nonaktifkan video. */
-    public function ubahStatus(int $id, bool $aktif): bool
-    {
-        $status = $aktif ? 1 : 0;
-        $stmt = $this->db->prepare(
-            'UPDATE video_media_sosial SET status = ? WHERE id_video = ?'
-        );
-        $stmt->bind_param('ii', $status, $id);
 
         return $stmt->execute();
     }
