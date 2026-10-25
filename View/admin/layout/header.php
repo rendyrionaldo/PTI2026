@@ -21,7 +21,7 @@ unset($_SESSION['flash_ok'], $_SESSION['flash_error']);
 $menu = [
     'dashboard'  => ['Dashboard',      url('/admin/dashboard'),     'fa-solid fa-gauge-high',   true],
     'produk'     => ['Produk',         url('/admin/produk'),       'fa-solid fa-box-open',     true],
-    'admin'      => ['Admin',          '#',                        'fa-solid fa-user-shield',  false],
+    'admin'      => ['Admin',          url('/admin/admin'),        'fa-solid fa-user-shield',  true],
     'pesanan'    => ['Pesanan',        '#',                        'fa-solid fa-receipt',      false],
     'pembayaran' => ['Pembayaran',     '#',                        'fa-solid fa-credit-card',  false],
     'banner'     => ['Carousel Banner',url('/admin/banner'),      'fa-solid fa-images',       true],

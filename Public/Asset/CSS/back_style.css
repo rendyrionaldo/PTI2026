@@ -1212,6 +1212,58 @@ textarea {
     margin-top: 4px;
 }
 
+/* ---------- Akun admin (UserAdmin) ---------- */
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--admin-mint);
+    color: var(--admin-teal-800);
+    font-weight: 700;
+    font-size: 14px;
+    flex: 0 0 auto;
+}
+
+.user-thumb-lg {
+    width: 72px;
+    height: 72px;
+    font-size: 24px;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-pill.is-ok {
+    background: #e3f8ef;
+    color: #136b45;
+}
+
+.status-pill.is-warn {
+    background: #fff7e8;
+    color: #7a5a10;
+}
+
+.status-pill.is-self {
+    background: #eef3f7;
+    color: #4a5f70;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1180px) {
     .dash-stats {

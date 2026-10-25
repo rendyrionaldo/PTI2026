@@ -57,6 +57,11 @@ return [
         '/admin/vidio/update'   => 'VideoController@update',
         '/admin/vidio/destroy'  => 'VideoController@destroy',
 
+        // Admin - Akun
+        '/admin/admin/simpan'   => 'AdminController@store',
+        '/admin/admin/update'   => 'AdminController@update',
+        '/admin/admin/destroy'  => 'AdminController@destroy',
+
         // Menunggu controller pesanan & pembayaran dibuat
         // '/pesanan/buat'     => 'OrderController@store',
         // '/pesanan/update'   => 'OrderController@update',
