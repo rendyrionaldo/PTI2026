@@ -1,11 +1,11 @@
 <?php
 /**
  * View/admin/UserAdmin/admin_ad.php
- * Daftar akun (admin & customer).
+ * Daftar akun admin saja (role = Admin).
  *
  * Data dari AdminController@adminIndex:
- *   $admin => array baris tabel user
- *   $total => jumlah akun
+ *   $admin => array baris tabel user dengan role Admin
+ *   $total => jumlah akun admin
  */
 $title      = 'Admin';
 $activePage = 'admin';
@@ -19,19 +19,19 @@ require __DIR__ . '/../layout/header.php';
 <div class="page-head">
     <div>
         <h1 class="page-title">Admin</h1>
-        <p class="page-sub">Kelola akun admin dan customer yang dapat mengakses website.</p>
+        <p class="page-sub">Kelola akun yang memiliki akses ke halaman backend.</p>
     </div>
     <a class="btn btn-primary" href="<?= url('/admin/admin/tambah') ?>">
         <i class="fa-solid fa-plus" aria-hidden="true"></i>
-        Tambah Akun
+        Tambah Admin
     </a>
 </div>
 
 <div class="admin-card">
     <div class="card-head">
         <div>
-            <h2 class="card-title">Daftar Akun</h2>
-            <p class="card-sub"><?= (int) $total ?> akun terdaftar</p>
+            <h2 class="card-title">Daftar Admin</h2>
+            <p class="card-sub"><?= (int) $total ?> akun admin terdaftar</p>
         </div>
         <span class="price-tag">Total <?= (int) $total ?> akun</span>
     </div>
@@ -39,11 +39,11 @@ require __DIR__ . '/../layout/header.php';
     <?php if (empty($admin)): ?>
         <div class="empty-state">
             <i class="fa-regular fa-user" aria-hidden="true"></i>
-            <h3>Belum ada akun</h3>
-            <p>Tambahkan akun admin atau customer untuk mulai mengelola akses website.</p>
+            <h3>Belum ada akun admin</h3>
+            <p>Tambahkan akun admin untuk mengelola konten website.</p>
             <a class="btn btn-primary" href="<?= url('/admin/admin/tambah') ?>">
                 <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                Tambah Akun
+                Tambah Admin
             </a>
         </div>
     <?php else: ?>
@@ -54,7 +54,6 @@ require __DIR__ . '/../layout/header.php';
                         <th class="col-no">No</th>
                         <th>Username</th>
                         <th>Email</th>
-                        <th>Role</th>
                         <th>Status</th>
                         <th>Terdaftar</th>
                         <th>Aksi</th>
@@ -63,12 +62,12 @@ require __DIR__ . '/../layout/header.php';
                 <tbody>
                     <?php foreach ($admin as $i => $a): ?>
                         <?php
-                        $role      = (string) ($a['role'] ?? 'Customer');
                         $terverif  = (int) ($a['is_verified'] ?? 0) === 1;
                         $inisial   = mb_strtoupper(mb_substr((string) $a['username'], 0, 1));
                         $tanggal   = !empty($a['timestamp'])
                             ? date('d-m-Y', strtotime((string) $a['timestamp']))
                             : '-';
+                        $akunSendiri = (int) $a['id'] === (int) ($_SESSION['user_id'] ?? 0);
                         ?>
                         <tr>
                             <td class="col-no"><?= $i + 1 ?></td>
@@ -82,9 +81,6 @@ require __DIR__ . '/../layout/header.php';
                                 </div>
                             </td>
                             <td><div class="desc-cell"><?= e($a['email']) ?></div></td>
-                            <td>
-                                <span class="price-tag"><?= e($role) ?></span>
-                            </td>
                             <td>
                                 <?php if ($terverif): ?>
                                     <span class="status-pill is-ok">
@@ -106,7 +102,7 @@ require __DIR__ . '/../layout/header.php';
                                         <i class="fa-solid fa-pen" aria-hidden="true"></i>
                                         Edit
                                     </a>
-                                    <?php if ((int) $a['id'] === (int) ($_SESSION['user_id'] ?? 0)): ?>
+                                    <?php if ($akunSendiri): ?>
                                         <span class="status-pill is-self" title="Akun yang sedang dipakai">
                                             <i class="fa-solid fa-lock" aria-hidden="true"></i>
                                             Akun Anda

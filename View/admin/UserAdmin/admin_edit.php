@@ -1,25 +1,25 @@
 <?php
 /**
  * View/admin/UserAdmin/admin_edit.php
- * Form edit akun.
+ * Form edit akun admin.
  *
  * Data dari AdminController@edit / @update:
- *   $admin => baris akun dari database
+ *   $admin => baris akun admin dari database
  *   $error => pesan validasi
  */
-$title      = 'Edit Akun';
+$title      = 'Edit Admin';
 $activePage = 'admin';
 
 $error = $error ?? null;
-$admin = $admin ?? ['id' => 0, 'username' => '', 'email' => '', 'role' => 'Customer'];
+$admin = $admin ?? ['id' => 0, 'username' => '', 'email' => '', 'role' => 'Admin'];
 
 require __DIR__ . '/../layout/header.php';
 ?>
 
 <div class="page-head">
     <div>
-        <h1 class="page-title">Edit Akun</h1>
-        <p class="page-sub">Perbarui data akun #<?= (int) $admin['id'] ?>.</p>
+        <h1 class="page-title">Edit Admin</h1>
+        <p class="page-sub">Perbarui data akun admin #<?= (int) $admin['id'] ?>.</p>
     </div>
     <a class="btn btn-ghost" href="<?= url('/admin/admin') ?>">
         <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
@@ -30,6 +30,7 @@ require __DIR__ . '/../layout/header.php';
 <div class="admin-card form-card">
     <form method="post" action="<?= url('/admin/admin/update') ?>">
         <input type="hidden" name="id" value="<?= (int) $admin['id'] ?>">
+        <input type="hidden" name="role" value="Admin">
 
         <div class="form-body">
             <?php if ($error): ?>
@@ -54,21 +55,12 @@ require __DIR__ . '/../layout/header.php';
                            maxlength="100" required>
                 </div>
 
-                <div class="form-field">
+                <div class="form-field full">
                     <label class="form-label" for="password">Password Baru <span>(opsional)</span></label>
                     <input class="admin-input" type="password" id="password" name="password"
                            minlength="8" autocomplete="new-password"
                            placeholder="Kosongkan jika tidak ingin mengubah">
                     <span class="form-hint">Minimal 8 karakter. Kosongkan untuk mempertahankan password lama.</span>
-                </div>
-
-                <div class="form-field">
-                    <label class="form-label" for="role">Role</label>
-                    <select class="admin-input" id="role" name="role" required>
-                        <option value="Admin" <?= ($admin['role'] ?? '') === 'Admin' ? 'selected' : '' ?>>Admin</option>
-                        <option value="Customer" <?= ($admin['role'] ?? '') === 'Customer' ? 'selected' : '' ?>>Customer</option>
-                    </select>
-                    <span class="form-hint">Admin dapat membuka halaman backend.</span>
                 </div>
             </div>
         </div>

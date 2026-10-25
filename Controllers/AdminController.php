@@ -8,8 +8,8 @@ require_once __DIR__ . '/../Models/Admin.php';
 
 class AdminController
 {
-    /** Role yang boleh dipilih dari form. */
-    private const ROLE_VALID = ['Admin', 'Customer'];
+    /** Role yang boleh dikelola dari halaman ini. */
+    private const ROLE_VALID = ['Admin'];
 
     private Admin $admin;
 
@@ -129,14 +129,14 @@ class AdminController
         $this->kembali('/admin/admin');
     }
 
-    /** Ambil input form akun. */
+    /** Ambil input form akun. Role selalu Admin di halaman ini. */
     private function input(): array
     {
         return [
             'username' => trim((string) ($_POST['username'] ?? '')),
             'email'    => trim((string) ($_POST['email'] ?? '')),
             'password' => (string) ($_POST['password'] ?? ''),
-            'role'     => trim((string) ($_POST['role'] ?? '')),
+            'role'     => 'Admin',
         ];
     }
 

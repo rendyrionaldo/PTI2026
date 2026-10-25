@@ -1,25 +1,25 @@
 <?php
 /**
  * View/admin/UserAdmin/admin_tambah.php
- * Form tambah akun.
+ * Form tambah akun admin.
  *
  * Data dari AdminController@create / @store:
  *   $error => pesan validasi
  *   $old   => nilai form yang sudah dikirim
  */
-$title      = 'Tambah Akun';
+$title      = 'Tambah Admin';
 $activePage = 'admin';
 
 $error = $error ?? null;
-$old   = $old ?? ['username' => '', 'email' => '', 'role' => 'Admin'];
+$old   = $old ?? ['username' => '', 'email' => ''];
 
 require __DIR__ . '/../layout/header.php';
 ?>
 
 <div class="page-head">
     <div>
-        <h1 class="page-title">Tambah Akun</h1>
-        <p class="page-sub">Buat akun baru untuk admin atau customer.</p>
+        <h1 class="page-title">Tambah Admin</h1>
+        <p class="page-sub">Buat akun baru dengan akses ke halaman backend.</p>
     </div>
     <a class="btn btn-ghost" href="<?= url('/admin/admin') ?>">
         <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
@@ -29,6 +29,8 @@ require __DIR__ . '/../layout/header.php';
 
 <div class="admin-card form-card">
     <form method="post" action="<?= url('/admin/admin/simpan') ?>">
+        <input type="hidden" name="role" value="Admin">
+
         <div class="form-body">
             <?php if ($error): ?>
                 <div class="admin-alert admin-alert-error" role="alert">
@@ -52,19 +54,11 @@ require __DIR__ . '/../layout/header.php';
                            maxlength="100" required>
                 </div>
 
-                <div class="form-field">
+                <div class="form-field full">
                     <label class="form-label" for="password">Password <span>(min. 8 karakter)</span></label>
                     <input class="admin-input" type="password" id="password" name="password"
                            minlength="8" autocomplete="new-password" required>
-                </div>
-
-                <div class="form-field">
-                    <label class="form-label" for="role">Role</label>
-                    <select class="admin-input" id="role" name="role" required>
-                        <option value="Admin" <?= ($old['role'] ?? '') === 'Admin' ? 'selected' : '' ?>>Admin</option>
-                        <option value="Customer" <?= ($old['role'] ?? '') === 'Customer' ? 'selected' : '' ?>>Customer</option>
-                    </select>
-                    <span class="form-hint">Admin dapat membuka halaman backend.</span>
+                    <span class="form-hint">Akun ini otomatis berstatus terverifikasi dan dapat langsung login.</span>
                 </div>
             </div>
         </div>
@@ -73,7 +67,7 @@ require __DIR__ . '/../layout/header.php';
             <a class="btn btn-ghost" href="<?= url('/admin/admin') ?>">Batal</a>
             <button type="submit" class="btn btn-primary">
                 <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
-                Simpan Akun
+                Simpan Admin
             </button>
         </div>
     </form>

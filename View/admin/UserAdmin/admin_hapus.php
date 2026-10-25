@@ -1,12 +1,12 @@
 <?php
 /**
  * View/admin/UserAdmin/admin_hapus.php
- * Konfirmasi hapus akun.
+ * Konfirmasi hapus akun admin.
  *
  * Data dari AdminController@hapus:
- *   $admin => baris akun yang akan dihapus
+ *   $admin => baris akun admin yang akan dihapus
  */
-$title      = 'Hapus Akun';
+$title      = 'Hapus Admin';
 $activePage = 'admin';
 
 $error    = $error ?? null;
@@ -18,8 +18,8 @@ require __DIR__ . '/../layout/header.php';
 
 <div class="page-head">
     <div>
-        <h1 class="page-title">Hapus Akun</h1>
-        <p class="page-sub">Akun yang dihapus tidak dapat digunakan lagi untuk login.</p>
+        <h1 class="page-title">Hapus Admin</h1>
+        <p class="page-sub">Akun admin yang dihapus tidak dapat mengakses backend lagi.</p>
     </div>
     <a class="btn btn-ghost" href="<?= url('/admin/admin') ?>">
         <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
@@ -56,7 +56,7 @@ require __DIR__ . '/../layout/header.php';
             <a class="btn btn-ghost" href="<?= url('/admin/admin') ?>">Batal</a>
             <button type="submit" class="btn btn-danger">
                 <i class="fa-solid fa-trash" aria-hidden="true"></i>
-                Ya, Hapus Akun
+                Ya, Hapus Admin
             </button>
         </div>
     </form>

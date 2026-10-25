@@ -14,26 +14,28 @@ class Admin
         $this->db = db();
     }
 
-    /** Semua akun, terbaru lebih dulu. */
+    /** Semua akun admin saja, terbaru lebih dulu. */
     public function semua(): array
     {
         $hasil = $this->db->query(
-            'SELECT id, username, email, role, is_verified, timestamp
+            "SELECT id, username, email, role, is_verified, timestamp
                FROM user
-              ORDER BY id DESC'
+              WHERE role = 'Admin'
+              ORDER BY id DESC"
         );
 
         return $hasil ? $hasil->fetch_all(MYSQLI_ASSOC) : [];
     }
 
-    /** Cari satu akun berdasarkan id. */
+    /** Cari satu akun admin berdasarkan id. Akun customer tidak dianggap ada. */
     public function cari(int $id): ?array
     {
         $stmt = $this->db->prepare(
-            'SELECT id, username, email, role, is_verified, timestamp
+            "SELECT id, username, email, role, is_verified, timestamp
                FROM user
               WHERE id = ?
-              LIMIT 1'
+                AND role = 'Admin'
+              LIMIT 1"
         );
         $stmt->bind_param('i', $id);
         $stmt->execute();
