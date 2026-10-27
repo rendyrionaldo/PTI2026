@@ -1,3 +1,12 @@
+<?php
+require_once __DIR__ . '/../../models/StoreInfo.php';
+$footerMedia = (new StoreInfo())->mediaSosial();
+$footerSocialLinks = [
+    ['link_ig', 'Instagram', 'fa-brands fa-instagram'],
+    ['link_fb', 'Facebook', 'fa-brands fa-facebook'],
+    ['link_tt', 'TikTok', 'fa-brands fa-tiktok'],
+];
+?>
 </main>
 
 <footer class="site-footer">
@@ -11,10 +20,17 @@
             </a>
             <p class="follow-label">Follow us :</p>
             <div class="social-links">
-                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
-                <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-                <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                <?php foreach ($footerSocialLinks as [$kolom, $nama, $ikon]):
+                    $tautan = trim((string) $footerMedia[$kolom]); ?>
+                    <a aria-label="<?= e($nama) ?>"
+                       <?php if ($tautan !== ''): ?>
+                           href="<?= e($tautan) ?>" target="_blank" rel="noopener noreferrer"
+                       <?php else: ?>
+                           aria-disabled="true" tabindex="-1"
+                       <?php endif; ?>>
+                        <i class="<?= e($ikon) ?>" aria-hidden="true"></i>
+                    </a>
+                <?php endforeach; ?>
             </div>
         </div>
 

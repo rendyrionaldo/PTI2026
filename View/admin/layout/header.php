@@ -25,7 +25,7 @@ $menu = [
     'pesanan'    => ['Pesanan',        '#',                        'fa-solid fa-receipt',      false],
     'pembayaran' => ['Pembayaran',     '#',                        'fa-solid fa-credit-card',  false],
     'banner'     => ['Carousel Banner',url('/admin/banner'),      'fa-solid fa-images',       true],
-    'tentang'    => ['Tentang Adv',    '#',                        'fa-solid fa-circle-info',  false],
+    'tentang'    => ['Tentang Adv',    url('/admin/tentang-adv'),  'fa-solid fa-circle-info',  true],
     'vidio'      => ['Video',          url('/admin/vidio'),        'fa-solid fa-video',        true],
 ];
 ?>

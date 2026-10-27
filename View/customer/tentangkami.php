@@ -1,7 +1,7 @@
 <?php
 /**
  * View/customer/tentangkami.php
- * Data dari StoreController (tabel store_info, diisi admin lewat tentang_adv.php):
+ * Data dari StoreController (tabel tentang_toko dan media_sosial):
  *   $toko => ['deskripsi', 'alamat', 'kontak', 'jam', 'sosmed' => ['instagram', 'whatsapp', 'facebook', 'x']]
  * Jika kosong, dipakai teks contoh (ganti lewat halaman admin).
  */
@@ -16,13 +16,12 @@ $toko += [
     'jam'       => ['Senin - Jumat: 08.00 - 17.00', 'Sabtu: 08.00 - 14.00', 'Minggu: tutup'],
     'sosmed'    => [],
 ];
-$toko['sosmed'] += ['instagram' => '', 'whatsapp' => '', 'facebook' => '', 'x' => ''];
+$toko['sosmed'] += ['instagram' => '', 'facebook' => '', 'tiktok' => ''];
 
 $daftarSosmed = [
     'instagram' => ['Instagram', 'fa-brands fa-instagram'],
-    'whatsapp'  => ['WhatsApp',  'fa-brands fa-whatsapp'],
     'facebook'  => ['Facebook',  'fa-brands fa-facebook'],
-    'x'         => ['X',         'fa-brands fa-x-twitter'],
+    'tiktok'    => ['TikTok',    'fa-brands fa-tiktok'],
 ];
 
 require __DIR__ . '/../layout/header.php';
