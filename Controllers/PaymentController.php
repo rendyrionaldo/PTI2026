@@ -164,7 +164,7 @@ class PaymentController
 
     private function bisaBayar(array $order): bool
     {
-        return $order['status'] === 'pending'
+        return $order['status'] === 'diproses'
             && (empty($order['status_bayar']) || $order['status_bayar'] === 'ditolak');
     }
 

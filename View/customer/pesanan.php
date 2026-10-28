@@ -46,7 +46,7 @@ require __DIR__ . '/../layout/header.php';
                 'ditolak' => 'fa-circle-xmark',
                 default => $o['status'] === 'dibatalkan' ? 'fa-ban' : 'fa-clock',
             };
-            $bisaBayar = $o['status'] === 'pending'
+            $bisaBayar = $o['status'] === 'diproses'
                 && (empty($statusBayar) || $statusBayar === 'ditolak'); ?>
             <article class="pesanan-kartu">
                 <div class="pesanan-atas">

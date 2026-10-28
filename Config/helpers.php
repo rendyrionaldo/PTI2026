@@ -96,9 +96,9 @@ function lencana_status(string $status): array
 function boleh(string $aksi, string $status): bool
 {
     $aturan = [
-        'bayar'    => ['menunggu_pembayaran'],
-        'edit'     => ['menunggu_pembayaran', 'menunggu_verifikasi'],
-        'batalkan' => ['menunggu_pembayaran', 'menunggu_verifikasi'],
+        'bayar'    => ['menunggu_pembayaran', 'diproses'],
+        'edit'     => ['menunggu_pembayaran', 'menunggu_verifikasi', 'diproses'],
+        'batalkan' => ['menunggu_pembayaran', 'menunggu_verifikasi', 'diproses'],
     ];
     return in_array($status, $aturan[$aksi] ?? [], true);
 }

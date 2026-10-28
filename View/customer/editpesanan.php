@@ -1,28 +1,26 @@
 <?php
 /**
  * View/customer/editpesanan.php
- * Data dari OrderController:
- *   $order => ['id', 'produk', 'gambar', 'harga', 'jumlah', 'catatan', 'file_contoh', 'status']
- * Jika belum dikirim controller, dipakai data contoh (hapus setelah controller siap).
+ * Data dari OrderController@edit / @update:
+ *   $order => ['id', 'produk', 'gambar', 'harga', 'jumlah', 'catatan',
+ *              'ukuran', 'no_hp', 'file_contoh', 'status']
  */
 $title      = 'Edit Pesanan';
 $activePage = 'pesanan';
 $error      = $error ?? null;
-
-if (!isset($order)) {
-    $order = [
-        'id' => (int) ($_GET['id'] ?? 1012), 'produk' => 'Kartu Nama', 'gambar' => '',
-        'harga' => 45000, 'jumlah' => 2,
-        'catatan' => 'Warna dominan biru tua, logo di pojok kiri atas.',
-        'file_contoh' => 'logo-usaha.png', 'status' => 'menunggu_pembayaran',
-    ];
-}
+$order      = $order ?? null;
 
 require __DIR__ . '/../layout/header.php';
 ?>
 
 <div class="halaman halaman-sempit">
-<?php if (!boleh('edit', $order['status'])): ?>
+<?php if (!$order): ?>
+    <div class="panel kosong-besar">
+        <h1 class="judul-halaman">Pesanan tidak ditemukan</h1>
+        <p class="sub">Pesanan ini mungkin sudah dihapus.</p>
+        <a class="tombol tombol-utama" href="<?= url('/pesanan') ?>">Kembali ke pesanan</a>
+    </div>
+<?php elseif (!boleh('edit', $order['status'])): ?>
     <div class="panel kosong-besar">
         <h1 class="judul-halaman">Pesanan tidak bisa diubah</h1>
         <p class="sub">Pesanan yang sudah dikerjakan, selesai, atau dibatalkan tidak bisa diedit.</p>
@@ -57,8 +55,21 @@ require __DIR__ . '/../layout/header.php';
         </div>
 
         <div class="field">
+            <label for="ukuran">Ukuran <span class="hint">Opsional, maksimal 50 karakter</span></label>
+            <input class="input" type="text" id="ukuran" name="ukuran" maxlength="50"
+                   value="<?= e($order['ukuran']) ?>">
+        </div>
+
+        <div class="field">
             <label for="catatan">Catatan</label>
-            <textarea class="textarea" id="catatan" name="catatan"><?= e($order['catatan']) ?></textarea>
+            <textarea class="textarea" id="catatan" name="catatan" maxlength="255"><?= e($order['catatan']) ?></textarea>
+        </div>
+
+        <div class="field">
+            <label for="no_hp">No Handphone</label>
+            <input class="input" type="tel" id="no_hp" name="no_hp"
+                   inputmode="numeric" pattern="[0-9]{9,13}" maxlength="13"
+                   value="<?= e($order['no_hp']) ?>" required>
         </div>
 
         <div class="field">

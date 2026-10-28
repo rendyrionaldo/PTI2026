@@ -8,6 +8,10 @@ $title      = 'Detail Produk';
 $activePage = 'produk';
 $product    = $product ?? null;
 
+$flashError = $_SESSION['flash_error'] ?? null;
+$flashOk    = $_SESSION['flash_ok'] ?? null;
+unset($_SESSION['flash_error'], $_SESSION['flash_ok']);
+
 require __DIR__ . '/../layout/header.php';
 ?>
 
@@ -31,11 +35,18 @@ require __DIR__ . '/../layout/header.php';
             <p class="detail-harga"><?= rupiah($product['harga']) ?></p>
             <p class="detail-deskripsi"><?= nl2br(e($product['deskripsi'])) ?></p>
 
+            <?php if ($flashOk): ?>
+                <div class="pesan pesan-ok" role="status"><?= e($flashOk) ?></div>
+            <?php endif; ?>
+            <?php if ($flashError): ?>
+                <div class="pesan pesan-error" role="alert"><?= e($flashError) ?></div>
+            <?php endif; ?>
+
 <?php if (!empty($isLoggedIn)): ?>
             <form class="form-pesan" id="pesan" method="post" enctype="multipart/form-data"
                   action="<?= url('/pesanan/buat') ?>" data-harga="<?= (int) $product['harga'] ?>">
                 <h2>Buat pesanan</h2>
-                <input type="hidden" name="produk_id" value="<?= (int) $product['id'] ?>">
+                <input type="hidden" name="id_produk" value="<?= (int) $product['id'] ?>">
 
                 <div class="field">
                     <label for="jumlah">Jumlah</label>
@@ -43,8 +54,21 @@ require __DIR__ . '/../layout/header.php';
                 </div>
 
                 <div class="field">
-                    <label for="catatan">Catatan <span class="hint">Ukuran, warna, teks, atau permintaan lain</span></label>
-                    <textarea class="textarea" id="catatan" name="catatan"></textarea>
+                    <label for="ukuran">Ukuran <span class="hint">Opsional, contoh: 3 x 1 meter / A5</span></label>
+                    <input class="input" type="text" id="ukuran" name="ukuran" maxlength="50"
+                           placeholder="Contoh: 3 x 1 meter">
+                </div>
+
+                <div class="field">
+                    <label for="catatan">Catatan <span class="hint">Warna, teks, atau permintaan lain</span></label>
+                    <textarea class="textarea" id="catatan" name="catatan" maxlength="255"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="no_hp">No Handphone</label>
+                    <input class="input" type="tel" id="no_hp" name="no_hp"
+                           inputmode="numeric" pattern="[0-9]{9,13}" maxlength="13"
+                           placeholder="Contoh: 081234567890" required>
                 </div>
 
                 <div class="field">

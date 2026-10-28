@@ -10,7 +10,7 @@ return [
         '/produk'        => 'ProductController@index',
         '/produk/detail' => 'ProductController@detail',
         '/pesanan'       => 'PaymentController@riwayat',
-        '/pesanan/edit'  => 'customer/editpesanan.php',
+        '/pesanan/edit'  => 'OrderController@edit',
         '/pembayaran'    => 'PaymentController@form',
         '/tentang-kami'  => 'StoreController@tentang',
         '/login'         => 'auth/login.php',
@@ -67,10 +67,11 @@ return [
         '/admin/admin/destroy'  => 'AdminController@destroy',
         '/admin/pembayaran/status' => 'PaymentController@updateStatus',
 
-        // Menunggu proses pesanan dibuat
-        // '/pesanan/buat'     => 'OrderController@store',
-        // '/pesanan/update'   => 'OrderController@update',
-        // '/pesanan/batal'    => 'OrderController@destroy',
+        // Pesanan customer
+        '/pesanan/buat'     => 'OrderController@store',
+        '/pesanan/update'   => 'OrderController@update',
+        '/pesanan/batal'    => 'OrderController@batal',
+
         '/pembayaran/kirim' => 'PaymentController@kirim',
     ],
 ];

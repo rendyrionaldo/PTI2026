@@ -36,9 +36,10 @@ class Payment
     {
         $stmt = $this->db->prepare(
             'SELECT ps.id_pesanan, ps.id_produk, ps.jumlah, ps.ukuran,
-                    ps.catatan, ps.waktu, ps.harga,
+                    ps.catatan, ps.waktu,
                     ps.total_penjualan AS total, ps.status,
-                    ps.file_desain AS file_contoh, pr.nama_produk AS produk, pr.gambar,
+                    ps.file_contoh, ps.no_hp,
+                    pr.nama_produk AS produk, pr.gambar,
                     pb.status_bayar, pb.bukti_bayar, pb.tanggal_bayar
                FROM pesanan ps
                JOIN produk pr ON pr.id_produk = ps.id_produk
@@ -115,7 +116,7 @@ class Payment
         $stmtPesanan->execute();
         $pesanan = $stmtPesanan->get_result()->fetch_assoc();
 
-        if (!$pesanan || $pesanan['status'] !== 'pending') {
+        if (!$pesanan || $pesanan['status'] !== 'diproses') {
             $this->db->rollback();
             return false;
         }
