@@ -2,30 +2,34 @@
 /**
  * View/customer/pembayaran.php
  * Data dari PaymentController:
- *   $order    => ['id', 'produk', 'gambar', 'total', 'status']
- *   $rekening => ['bank', 'nomor', 'atas_nama']  (dari tabel store_info)
- * Jika belum dikirim controller, dipakai data contoh (hapus setelah controller siap).
+ *   $order    => data pesanan customer, termasuk status pembayaran terakhir
+ *   $rekening => ['bank', 'nomor', 'atas_nama']
  */
 $title      = 'Pembayaran';
 $activePage = 'pesanan';
 $error      = $error ?? null;
-
-if (!isset($order)) {
-    $order = [
-        'id' => (int) ($_GET['id'] ?? 1012), 'produk' => 'Kartu Nama', 'gambar' => '',
-        'total' => 90000, 'status' => 'menunggu_pembayaran',
-    ];
-}
-$rekening = $rekening ?? ['bank' => 'BCA', 'nomor' => '56783452608', 'atas_nama' => 'Toko Air Advintor'];
+$statusPembayaran = match ($order['status_bayar']) {
+    'menunggu verifikasi' => 'Menunggu verifikasi',
+    'diverifikasi' => 'Diverifikasi',
+    'ditolak' => 'Ditolak',
+    default => $order['status'] === 'dibatalkan' ? 'Pesanan dibatalkan' : 'Belum dibayar',
+};
 
 require __DIR__ . '/../layout/header.php';
 ?>
 
 <div class="halaman">
-<?php if (!boleh('bayar', $order['status'])): ?>
+<?php if (!$order['bisa_bayar']): ?>
     <div class="panel kosong-besar" style="max-width:560px;margin-inline:auto">
-        <h1 class="judul-halaman">Pesanan ini tidak perlu dibayar</h1>
-        <p class="sub">Pembayaran sudah dikirim atau pesanan sudah dibatalkan.</p>
+        <h1 class="judul-halaman">Pesanan ini belum dapat dibayar</h1>
+        <p class="sub">
+            Status pembayaran:
+            <strong><?= e($statusPembayaran) ?></strong>.
+            Silakan lihat pembaruan status di riwayat pesanan.
+        </p>
+        <?php if ($error): ?>
+            <p class="pesan pesan-error" role="alert"><?= e($error) ?></p>
+        <?php endif; ?>
         <a class="tombol tombol-utama" href="<?= url('/pesanan') ?>">Kembali ke pesanan</a>
     </div>
 <?php else: ?>
@@ -82,8 +86,14 @@ require __DIR__ . '/../layout/header.php';
                 </label>
             </div>
 
+            <?php if (!empty($order['status_bayar']) && $order['status_bayar'] === 'ditolak'): ?>
+                <p class="pesan pesan-error" role="status">
+                    Bukti sebelumnya ditolak. Silakan unggah bukti pembayaran yang benar.
+                </p>
+            <?php endif; ?>
+
             <div class="aksi-form">
-                <a class="tombol tombol-bahaya" href="<?= url('/pesanan') ?>">Batalkan</a>
+                <a class="tombol tombol-garis" href="<?= url('/pesanan') ?>">Kembali</a>
                 <button type="submit" class="tombol tombol-utama">Kirim bukti</button>
             </div>
         </form>

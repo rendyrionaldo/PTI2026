@@ -9,9 +9,9 @@ return [
         '/'       => 'BannerController@beranda',
         '/produk'        => 'ProductController@index',
         '/produk/detail' => 'ProductController@detail',
-        '/pesanan'       => 'customer/pesanan.php',
+        '/pesanan'       => 'PaymentController@riwayat',
         '/pesanan/edit'  => 'customer/editpesanan.php',
-        '/pembayaran'    => 'customer/pembayaran.php',
+        '/pembayaran'    => 'PaymentController@form',
         '/tentang-kami'  => 'StoreController@tentang',
         '/login'         => 'auth/login.php',
         '/register'      => 'auth/daftar.php',
@@ -22,6 +22,8 @@ return [
         // Admin
         '/admin'               => 'DashboardController@index',
         '/admin/dashboard'     => 'DashboardController@index',
+        '/admin/pembayaran'    => 'PaymentController@adminIndex',
+        '/admin/pembayaran/bukti' => 'PaymentController@lihatBukti',
         '/admin/produk'        => 'ProductController@adminIndex',
         '/admin/produk/tambah' => 'ProductController@create',
         '/admin/produk/edit'   => 'ProductController@edit',
@@ -63,11 +65,12 @@ return [
         '/admin/admin/simpan'   => 'AdminController@store',
         '/admin/admin/update'   => 'AdminController@update',
         '/admin/admin/destroy'  => 'AdminController@destroy',
+        '/admin/pembayaran/status' => 'PaymentController@updateStatus',
 
-        // Menunggu controller pesanan & pembayaran dibuat
+        // Menunggu proses pesanan dibuat
         // '/pesanan/buat'     => 'OrderController@store',
         // '/pesanan/update'   => 'OrderController@update',
         // '/pesanan/batal'    => 'OrderController@destroy',
-        // '/pembayaran/kirim' => 'PaymentController@store',
+        '/pembayaran/kirim' => 'PaymentController@kirim',
     ],
 ];

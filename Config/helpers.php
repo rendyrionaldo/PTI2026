@@ -81,6 +81,8 @@ function wajib_admin(): void
 function lencana_status(string $status): array
 {
     $peta = [
+        'pending'             => ['Menunggu',           'lencana-tunggu'],
+        'diproses'            => ['Diproses',            'lencana-kerja'],
         'menunggu_pembayaran' => ['Menunggu pembayaran', 'lencana-tunggu'],
         'menunggu_verifikasi' => ['Menunggu verifikasi', 'lencana-verif'],
         'dikerjakan'          => ['Sedang dikerjakan',   'lencana-kerja'],

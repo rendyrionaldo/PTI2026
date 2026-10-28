@@ -19,9 +19,6 @@ $path   = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $path   = '/' . trim(substr($path, strlen(BASE_URL)), '/');
 $method = $_SERVER['REQUEST_METHOD'];
 
-// Status login (nanti diisi AuthController saat login berhasil)
-$isLoggedIn = !empty($_SESSION['user_id']);
-
 // Logout: hapus sesi lalu kembali ke beranda (nanti pindah ke AuthController@logout)
 if ($path === '/logout') {
     $_SESSION = [];
@@ -37,7 +34,7 @@ $perluLogin = [
 ];
 
 if (in_array($path, $perluLogin, true)) {
-    wajib_login();
+    wajib_customer();
 }
 
 // Ambil daftar route dari file Routes/web.php

@@ -98,11 +98,12 @@ require __DIR__ . '/layout/header.php';
     </section>
 
    <br>
+        <div class="simpantentang">
         <button type="submit" class="btn btn-primary">
             <i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>
             Simpan Perubahan
         </button>
- 
+        </div>
 </form>
 
 <?php require __DIR__ . '/layout/footer.php'; ?>
