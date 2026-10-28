@@ -83,12 +83,19 @@ class Video
         return $stmt->execute();
     }
 
-    /** Ubah URL YouTube menjadi URL yang dapat disematkan pada iframe. */
+    /** Ubah link YouTube dan Instagram menjadi URL yang dapat disematkan pada iframe. */
     public static function urlSematan(string $url): string
     {
         $bagian = parse_url($url);
         $host = strtolower((string) ($bagian['host'] ?? ''));
         $path = trim((string) ($bagian['path'] ?? ''), '/');
+
+        // Admin cukup menempel link postingan/Reel Instagram; ubah otomatis ke URL embed.
+        if (in_array($host, ['instagram.com', 'www.instagram.com', 'm.instagram.com'], true)
+            && preg_match('~^(?:p|reel|tv)/([A-Za-z0-9_-]+)(?:/embed)?$~i', $path, $cocok)
+        ) {
+            return 'https://www.instagram.com/p/' . rawurlencode($cocok[1]) . '/embed/';
+        }
 
         if (in_array($host, ['youtu.be', 'www.youtu.be'], true)) {
             $id = explode('/', $path)[0] ?? '';
