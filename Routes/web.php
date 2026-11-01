@@ -68,10 +68,11 @@ return [
         '/admin/pembayaran/status' => 'PaymentController@updateStatus',
 
         // Pesanan customer
+        '/pesanan'        => 'OrderController@index',
         '/pesanan/buat'     => 'OrderController@store',
         '/pesanan/update'   => 'OrderController@update',
         '/pesanan/batal'    => 'OrderController@batal',
-
+        //'/pesanan/revisi'   => 'OrderController@revisi',
         '/pembayaran/kirim' => 'PaymentController@kirim',
     ],
 ];

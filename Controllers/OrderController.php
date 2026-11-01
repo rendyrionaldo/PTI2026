@@ -92,7 +92,7 @@ class OrderController
 
         $order = $this->ambilPesananMilik((int) ($_GET['id'] ?? 0));
 
-        if ($order['status'] !== Pesanan::STATUS_DIPROSES) {
+        if ($order['status'] !== Pesanan::STATUS_DICETAK) {
             $_SESSION['flash_error'] = 'Pesanan yang sudah diproses tidak dapat diubah.';
             $this->redirect('/pesanan');
         }
@@ -110,7 +110,7 @@ class OrderController
 
         $order = $this->ambilPesananMilik((int) ($_POST['id'] ?? 0));
 
-        if ($order['status'] !== Pesanan::STATUS_DIPROSES) {
+        if ($order['status'] !== Pesanan::STATUS_DICETAK) {
             $_SESSION['flash_error'] = 'Pesanan yang sudah diproses tidak dapat diubah.';
             $this->redirect('/pesanan');
         }
@@ -177,9 +177,42 @@ class OrderController
     }
 
     /* =====================================================
+     * CUSTOMER - REVISI PESANAN
+     * ===================================================== */
+    public function revisi(): void
+    {
+        wajib_customer();
+
+        $order = $this->ambilPesananMilik((int) ($_POST['id'] ?? 0));
+
+        if ($order['status'] !== Pesanan::STATUS_DIPROSES) {
+            $_SESSION['flash_error'] = 'Pesanan ini sudah tidak dapat direvisi.';
+            $this->redirect('/pesanan');
+        }
+
+        $this->orders->revisi((int) $order['id']);
+
+        $_SESSION['flash_ok'] = 'Pesanan berhasil direvisi.';
+        $this->redirect('/pesanan');
+    }
+
+    /* =====================================================
      * ADMIN - DAFTAR PESANAN
      * ===================================================== */
     public function adminIndex(): void
+    {
+        wajib_admin();
+
+        $orders = $this->orders->semua();
+        $total  = count($orders);
+
+        require VIEW_PATH . 'admin/Pemesanan/pesanan_ad.php';
+    }
+
+    /* =====================================================
+     * ADMIN - EDIT PESANAN
+     * ===================================================== */
+    public function adminEdit(): void
     {
         wajib_admin();
 

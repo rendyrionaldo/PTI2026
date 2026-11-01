@@ -12,6 +12,7 @@ class Pesanan
 {
     public const STATUS_REVISI     = 'revisi';
     public const STATUS_DIPROSES   = 'diproses';
+    public const STATUS_DICETAK    = 'dicetak';
     public const STATUS_SELESAI    = 'selesai';
     public const STATUS_DIBATALKAN = 'dibatalkan';
 
@@ -179,6 +180,26 @@ class Pesanan
         return $stmt->execute();
     }
 
+    /** Tambahkan desain untuk pesanan milik customer. */
+    public function tambahdesain(
+        int $id,
+        ?string $filedesain,
+    ): bool {
+        $stmt = $this->db->prepare(
+            'UPDATE pesanan
+                SET file_desain = ?
+              WHERE id_pesanan = ?'
+        );
+        // s file_desain, i id
+        $stmt->bind_param(
+            'si',
+            $filedesain,
+            $id
+        );
+
+        return $stmt->execute();
+    }
+
     /** Ubah status pesanan (dipakai admin). */
     public function ubahStatus(int $id, string $status): bool
     {
@@ -193,7 +214,13 @@ class Pesanan
     /** Batalkan pesanan. */
     public function batal(int $id): bool
     {
-        return $this->ubahStatus($id, self::STATUS_DIBATALKAN);
+        return $this->ubahStatus($id, self::STATUS_DIBATALKAN, null);
+    }
+
+    // Revisi pesanan
+    public function revisi(int $id): bool
+    {
+        return $this->ubahStatus($id, self::STATUS_REVISI, null);
     }
 
     /** Jumlah pesanan. */
