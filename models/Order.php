@@ -269,6 +269,54 @@ class Pesanan
         return $peta;
     }
 
+    /** Ringkasan pembayaran terverifikasi untuk grafik penjualan dashboard. */
+    public function ringkasanDashboard(): array
+    {
+        $hasil = $this->db->query(
+            'SELECT COALESCE(SUM(pb.total_pembayaran), 0) AS omzet
+               FROM pembayaran pb
+               JOIN (
+                    SELECT id_pemesanan, MAX(id_pembayaran) AS id_pembayaran
+                      FROM pembayaran
+                     GROUP BY id_pemesanan
+               ) terbaru ON terbaru.id_pembayaran = pb.id_pembayaran
+              WHERE pb.status_bayar = "diverifikasi"'
+        );
+        $ringkasan = $hasil->fetch_assoc();
+
+        $harian = $this->db->query(
+            'SELECT DATE(pb.tanggal_bayar) AS tanggal,
+                    SUM(pb.total_pembayaran) AS omzet,
+                    COUNT(*) AS transaksi
+               FROM pembayaran pb
+               JOIN (
+                    SELECT id_pemesanan, MAX(id_pembayaran) AS id_pembayaran
+                      FROM pembayaran
+                     GROUP BY id_pemesanan
+               ) terbaru ON terbaru.id_pembayaran = pb.id_pembayaran
+              WHERE pb.status_bayar = "diverifikasi"
+                AND pb.tanggal_bayar >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
+                AND pb.tanggal_bayar < DATE_ADD(CURDATE(), INTERVAL 1 DAY)
+              GROUP BY DATE(pb.tanggal_bayar)
+              ORDER BY DATE(pb.tanggal_bayar)'
+        );
+
+        return [
+            'omzet_terverifikasi' => (int) ($ringkasan['omzet'] ?? 0),
+            'penjualan_harian' => $harian->fetch_all(MYSQLI_ASSOC),
+        ];
+    }
+
+    /** Lima pesanan terbaru untuk ringkasan dashboard admin. */
+    public function dashboardTerbaru(): array
+    {
+        $hasil = $this->db->query(
+            $this->sqlDasar() . ' ORDER BY p.id_pesanan DESC LIMIT 5'
+        );
+
+        return $hasil->fetch_all(MYSQLI_ASSOC);
+    }
+
     /** Jumlah pesanan. */
     public function jumlah(): int
     {

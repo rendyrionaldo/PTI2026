@@ -20,12 +20,12 @@ $jumlahStatus = $jumlahStatus ?? [];
 $jumlahSemua  = $jumlahSemua ?? array_sum($jumlahStatus);
 
 $tabs = [
-    ''         => ['Semua',           $jumlahSemua],
-    'revisi'   => ['Revisi',          (int) ($jumlahStatus['revisi'] ?? 0)],
-    'diproses' => ['Diproses',        (int) ($jumlahStatus['diproses'] ?? 0)],
-    'dicetak'  => ['Dicetak',         (int) ($jumlahStatus['dicetak'] ?? 0)],
-    'selesai'  => ['Selesai',         (int) ($jumlahStatus['selesai'] ?? 0)],
-    'dibatalkan' => ['Dibatalkan',    (int) ($jumlahStatus['dibatalkan'] ?? 0)],
+    ''           => ['Semua',      $jumlahSemua, 'fa-layer-group'],
+    'revisi'     => ['Revisi',     (int) ($jumlahStatus['revisi'] ?? 0), 'fa-rotate-left'],
+    'diproses'   => ['Diproses',   (int) ($jumlahStatus['diproses'] ?? 0), 'fa-hourglass-half'],
+    'dicetak'    => ['Dicetak',    (int) ($jumlahStatus['dicetak'] ?? 0), 'fa-print'],
+    'selesai'    => ['Selesai',    (int) ($jumlahStatus['selesai'] ?? 0), 'fa-circle-check'],
+    'dibatalkan' => ['Dibatalkan', (int) ($jumlahStatus['dibatalkan'] ?? 0), 'fa-ban'],
 ];
 
 $labelStatus = [
@@ -56,8 +56,8 @@ require __DIR__ . '/../layout/header.php';
     </div>
 <?php endif; ?>
 
-<div class="admin-card">
-    <div class="card-head">
+<div class="admin-card orders-card">
+    <div class="card-head orders-card-head">
         <div>
             <h2 class="card-title">Daftar Pesanan</h2>
             <p class="card-sub">
@@ -65,24 +65,25 @@ require __DIR__ . '/../layout/header.php';
                 <?= $filter !== '' ? 'dengan status "' . e($labelStatus[$filter] ?? $filter) . '"' : 'dari semua status' ?>.
             </p>
         </div>
-        <span class="price-tag">Total <?= (int) $jumlahSemua ?> pesanan</span>
+        <span class="orders-total-chip"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> <?= (int) $jumlahSemua ?> pesanan</span>
     </div>
 
-    <div class="filter-tabs" role="tablist" aria-label="Filter status pesanan">
-        <?php foreach ($tabs as $kunci => [$label, $jumlah]): ?>
+    <nav class="filter-tabs order-filter-tabs" aria-label="Filter status pesanan">
+        <?php foreach ($tabs as $kunci => [$label, $jumlah, $ikon]): ?>
             <?php
             $tautan = $kunci === ''
                 ? url('/admin/pesanan')
                 : url('/admin/pesanan?status=' . rawurlencode($kunci));
             ?>
-            <a class="filter-tab <?= $filter === $kunci ? 'is-active' : '' ?>"
+            <a class="filter-tab order-filter-tab <?= $filter === $kunci ? 'is-active' : '' ?>"
                href="<?= $tautan ?>"
                <?= $filter === $kunci ? 'aria-current="page"' : '' ?>>
-                <?= e($label) ?>
+                <i class="fa-solid <?= e($ikon) ?>" aria-hidden="true"></i>
+                <span><?= e($label) ?></span>
                 <span class="filter-count"><?= (int) $jumlah ?></span>
             </a>
         <?php endforeach; ?>
-    </div>
+    </nav>
 
     <?php if (empty($orders)): ?>
         <div class="empty-state">
@@ -100,8 +101,8 @@ require __DIR__ . '/../layout/header.php';
             <?php endif; ?>
         </div>
     <?php else: ?>
-        <div class="table-wrap">
-            <table class="admin-table">
+        <div class="table-wrap orders-table-wrap">
+            <table class="admin-table orders-table">
                 <thead>
                     <tr>
                         <th class="col-no">No</th>
