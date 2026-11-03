@@ -529,3 +529,51 @@
 @media (prefers-reduced-motion: reduce) {
     .tombol, .input, .textarea, .dropzone, .produk-kartu { transition: none; }
 }
+
+/* ---------- Revisi pesanan (customer) ---------- */
+.revisi-box {
+    display: inline-block;
+}
+
+.revisi-box > summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.revisi-box > summary::-webkit-details-marker {
+    display: none;
+}
+
+.revisi-form {
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: #f7fafa;
+    min-width: 280px;
+    max-width: 420px;
+    text-align: left;
+}
+
+.revisi-label {
+    display: block;
+    font-size: .84rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.revisi-form .textarea {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.revisi-aksi {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.lencana-revisi { background: #fdf0e3; color: #8a5a12; }
+.lencana-cetak  { background: #eef3f7; color: #4a5f70; }

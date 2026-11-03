@@ -33,7 +33,7 @@ if ($path === '/logout') {
 // Halaman dan proses yang WAJIB login
 $perluLogin = [
     '/pesanan', '/pesanan/edit', '/pembayaran',                     // halaman
-    '/pesanan/buat', '/pesanan/update', '/pesanan/batal', '/pembayaran/kirim', // proses form
+    '/pesanan/buat', '/pesanan/update', '/pesanan/batal', '/pesanan/revisi', '/pembayaran/kirim', // proses form
 ];
 
 if (in_array($path, $perluLogin, true)) {

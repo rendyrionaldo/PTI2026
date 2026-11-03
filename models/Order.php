@@ -214,13 +214,59 @@ class Pesanan
     /** Batalkan pesanan. */
     public function batal(int $id): bool
     {
-        return $this->ubahStatus($id, self::STATUS_DIBATALKAN, null);
+        return $this->ubahStatus($id, self::STATUS_DIBATALKAN);
     }
 
-    // Revisi pesanan
-    public function revisi(int $id): bool
+    /**
+     * Minta revisi pesanan sekaligus menyimpan catatan dari customer.
+     * Catatan baru digabung dengan catatan lama dan dibatasi 255 karakter
+     * mengikuti panjang kolom `catatan`.
+     */
+    public function revisi(int $id, string $catatanRevisi): bool
     {
-        return $this->ubahStatus($id, self::STATUS_REVISI, null);
+        $stmt = $this->db->prepare(
+            'SELECT catatan FROM pesanan WHERE id_pesanan = ? LIMIT 1'
+        );
+        $stmt->bind_param('i', $id);
+        $stmt->execute();
+        $row = $stmt->get_result()->fetch_assoc();
+
+        if (!$row) {
+            return false;
+        }
+
+        $lama     = trim((string) ($row['catatan'] ?? ''));
+        $tambahan = 'Revisi: ' . trim($catatanRevisi);
+        $gabung   = $lama === '' ? $tambahan : $lama . ' | ' . $tambahan;
+        $gabung   = mb_substr($gabung, 0, 255);
+
+        $status = self::STATUS_REVISI;
+        $stmt   = $this->db->prepare(
+            'UPDATE pesanan
+                SET status = ?,
+                    catatan = ?
+              WHERE id_pesanan = ?'
+        );
+        $stmt->bind_param('ssi', $status, $gabung, $id);
+
+        return $stmt->execute();
+    }
+
+    /** Jumlah pesanan per status, dipakai halaman admin. */
+    public function jumlahPerStatus(): array
+    {
+        $hasil = $this->db->query(
+            'SELECT status, COUNT(*) AS jumlah FROM pesanan GROUP BY status'
+        );
+
+        $peta = [];
+        if ($hasil) {
+            foreach ($hasil->fetch_all(MYSQLI_ASSOC) as $baris) {
+                $peta[(string) $baris['status']] = (int) $baris['jumlah'];
+            }
+        }
+
+        return $peta;
     }
 
     /** Jumlah pesanan. */

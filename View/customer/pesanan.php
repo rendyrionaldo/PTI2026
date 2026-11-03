@@ -47,7 +47,10 @@ require __DIR__ . '/../layout/header.php';
                 default => $o['status'] === 'dibatalkan' ? 'fa-ban' : 'fa-clock',
             };
             $bisaBayar = $o['status'] === 'diproses'
-                && (empty($statusBayar) || $statusBayar === 'ditolak'); ?>
+                && (empty($statusBayar) || $statusBayar === 'ditolak');
+            $bisaEdit  = boleh('edit', $o['status']);
+            $bisaRevisi = boleh('revisi', $o['status']);
+            $bisaBatal = boleh('batalkan', $o['status']); ?>
             <article class="pesanan-kartu">
                 <div class="pesanan-atas">
                     <div class="pesanan-thumb"><?= tampil_gambar($o['gambar'], $o['produk']) ?></div>
@@ -82,9 +85,46 @@ require __DIR__ . '/../layout/header.php';
                     </div>
                 </div>
 
-                <?php if ($bisaBayar): ?>
+                <?php if ($bisaBayar || $bisaEdit || $bisaRevisi || $bisaBatal): ?>
                     <div class="pesanan-bawah">
-                        <a class="tombol tombol-utama tombol-kecil" href="<?= url('/pembayaran?id=' . (int) $o['id_pesanan']) ?>">Bayar</a>
+                        <?php if ($bisaBatal): ?>
+                            <form method="post" action="<?= url('/pesanan/batal') ?>"
+                                  data-konfirmasi="Batalkan pesanan #<?= (int) $o['id_pesanan'] ?>? Tindakan ini tidak bisa diurungkan.">
+                                <input type="hidden" name="id" value="<?= (int) $o['id_pesanan'] ?>">
+                                <button type="submit" class="tombol tombol-bahaya tombol-kecil">Batalkan</button>
+                            </form>
+                        <?php endif; ?>
+
+                        <?php if ($bisaEdit): ?>
+                            <a class="tombol tombol-garis tombol-kecil"
+                               href="<?= url('/pesanan/edit?id=' . (int) $o['id_pesanan']) ?>">Edit</a>
+                        <?php endif; ?>
+
+                        <?php if ($bisaRevisi): ?>
+                            <details class="revisi-box">
+                                <summary class="tombol tombol-garis tombol-kecil">
+                                    <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                                    Minta Revisi
+                                </summary>
+                                <form class="revisi-form" method="post" action="<?= url('/pesanan/revisi') ?>">
+                                    <input type="hidden" name="id" value="<?= (int) $o['id_pesanan'] ?>">
+                                    <label class="revisi-label" for="catatan-revisi-<?= (int) $o['id_pesanan'] ?>">
+                                        Catatan revisi <span class="hint">Wajib diisi, maksimal 200 karakter</span>
+                                    </label>
+                                    <textarea class="textarea" id="catatan-revisi-<?= (int) $o['id_pesanan'] ?>"
+                                              name="catatan_revisi" maxlength="200" rows="3" required
+                                              placeholder="Jelaskan bagian yang ingin direvisi, misalnya warna, teks, atau ukuran."></textarea>
+                                    <div class="revisi-aksi">
+                                        <button type="submit" class="tombol tombol-utama tombol-kecil">Kirim permintaan revisi</button>
+                                    </div>
+                                </form>
+                            </details>
+                        <?php endif; ?>
+
+                        <?php if ($bisaBayar): ?>
+                            <a class="tombol tombol-utama tombol-kecil"
+                               href="<?= url('/pembayaran?id=' . (int) $o['id_pesanan']) ?>">Bayar</a>
+                        <?php endif; ?>
                     </div>
                 <?php endif; ?>
             </article>

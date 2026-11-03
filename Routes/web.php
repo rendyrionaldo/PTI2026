@@ -24,6 +24,7 @@ return [
         '/admin/dashboard'     => 'DashboardController@index',
         '/admin/pembayaran'    => 'PaymentController@adminIndex',
         '/admin/pembayaran/bukti' => 'PaymentController@lihatBukti',
+        '/admin/pesanan'       => 'OrderController@adminIndex',
         '/admin/produk'        => 'ProductController@adminIndex',
         '/admin/produk/tambah' => 'ProductController@create',
         '/admin/produk/edit'   => 'ProductController@edit',
@@ -66,13 +67,14 @@ return [
         '/admin/admin/update'   => 'AdminController@update',
         '/admin/admin/destroy'  => 'AdminController@destroy',
         '/admin/pembayaran/status' => 'PaymentController@updateStatus',
+        '/admin/pesanan/status'    => 'OrderController@adminUpdateStatus',
 
         // Pesanan customer
         '/pesanan'        => 'OrderController@index',
         '/pesanan/buat'     => 'OrderController@store',
         '/pesanan/update'   => 'OrderController@update',
         '/pesanan/batal'    => 'OrderController@batal',
-        //'/pesanan/revisi'   => 'OrderController@revisi',
+        '/pesanan/revisi'   => 'OrderController@revisi',
         '/pembayaran/kirim' => 'PaymentController@kirim',
     ],
 ];

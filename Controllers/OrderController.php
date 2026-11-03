@@ -92,7 +92,7 @@ class OrderController
 
         $order = $this->ambilPesananMilik((int) ($_GET['id'] ?? 0));
 
-        if ($order['status'] !== Pesanan::STATUS_DICETAK) {
+        if (!boleh('edit', $order['status'])) {
             $_SESSION['flash_error'] = 'Pesanan yang sudah diproses tidak dapat diubah.';
             $this->redirect('/pesanan');
         }
@@ -110,7 +110,7 @@ class OrderController
 
         $order = $this->ambilPesananMilik((int) ($_POST['id'] ?? 0));
 
-        if ($order['status'] !== Pesanan::STATUS_DICETAK) {
+        if (!boleh('edit', $order['status'])) {
             $_SESSION['flash_error'] = 'Pesanan yang sudah diproses tidak dapat diubah.';
             $this->redirect('/pesanan');
         }
@@ -165,7 +165,7 @@ class OrderController
 
         $order = $this->ambilPesananMilik((int) ($_POST['id'] ?? 0));
 
-        if ($order['status'] !== Pesanan::STATUS_DIPROSES) {
+        if (!boleh('batalkan', $order['status'])) {
             $_SESSION['flash_error'] = 'Pesanan ini sudah tidak dapat dibatalkan.';
             $this->redirect('/pesanan');
         }
@@ -185,14 +185,25 @@ class OrderController
 
         $order = $this->ambilPesananMilik((int) ($_POST['id'] ?? 0));
 
-        if ($order['status'] !== Pesanan::STATUS_DIPROSES) {
-            $_SESSION['flash_error'] = 'Pesanan ini sudah tidak dapat direvisi.';
+        if (!boleh('revisi', $order['status'])) {
+            $_SESSION['flash_error'] = 'Pesanan ini tidak dapat diminta revisi.';
             $this->redirect('/pesanan');
         }
 
-        $this->orders->revisi((int) $order['id']);
+        $catatan = trim((string) ($_POST['catatan_revisi'] ?? ''));
 
-        $_SESSION['flash_ok'] = 'Pesanan berhasil direvisi.';
+        if ($catatan === '') {
+            $_SESSION['flash_error'] = 'Catatan revisi wajib diisi.';
+            $this->redirect('/pesanan');
+        }
+        if (mb_strlen($catatan) > 200) {
+            $_SESSION['flash_error'] = 'Catatan revisi maksimal 200 karakter.';
+            $this->redirect('/pesanan');
+        }
+
+        $this->orders->revisi((int) $order['id'], $catatan);
+
+        $_SESSION['flash_ok'] = 'Permintaan revisi berhasil dikirim ke admin.';
         $this->redirect('/pesanan');
     }
 
@@ -203,23 +214,68 @@ class OrderController
     {
         wajib_admin();
 
-        $orders = $this->orders->semua();
-        $total  = count($orders);
+        $daftarStatus = [
+            Pesanan::STATUS_REVISI,
+            Pesanan::STATUS_DIPROSES,
+            Pesanan::STATUS_DICETAK,
+            Pesanan::STATUS_SELESAI,
+            Pesanan::STATUS_DIBATALKAN,
+        ];
+
+        $filter = strtolower(trim((string) ($_GET['status'] ?? '')));
+
+        if (in_array($filter, $daftarStatus, true)) {
+            $orders = $this->orders->filterByStatus($filter);
+        } else {
+            $filter = '';
+            $orders = $this->orders->semua();
+        }
+
+        $total        = count($orders);
+        $jumlahStatus = $this->orders->jumlahPerStatus();
+        $jumlahSemua  = array_sum($jumlahStatus);
 
         require VIEW_PATH . 'admin/Pemesanan/pesanan_ad.php';
     }
 
     /* =====================================================
-     * ADMIN - EDIT PESANAN
+     * ADMIN - UBAH STATUS PESANAN
      * ===================================================== */
-    public function adminEdit(): void
+    public function adminUpdateStatus(): void
     {
         wajib_admin();
 
-        $orders = $this->orders->semua();
-        $total  = count($orders);
+        $id      = (int) ($_POST['id_pesanan'] ?? 0);
+        $status  = trim((string) ($_POST['status'] ?? ''));
+        $kembali = trim((string) ($_POST['filter'] ?? ''));
 
-        require VIEW_PATH . 'admin/Pemesanan/pesanan_ad.php';
+        $valid = [
+            Pesanan::STATUS_REVISI,
+            Pesanan::STATUS_DIPROSES,
+            Pesanan::STATUS_DICETAK,
+            Pesanan::STATUS_SELESAI,
+            Pesanan::STATUS_DIBATALKAN,
+        ];
+
+        if ($id <= 0 || !in_array($status, $valid, true)) {
+            $_SESSION['flash_error'] = 'Status pesanan tidak valid.';
+            $this->redirect('/admin/pesanan');
+        }
+
+        if (!$this->orders->cari($id)) {
+            $_SESSION['flash_error'] = 'Pesanan tidak ditemukan.';
+            $this->redirect('/admin/pesanan');
+        }
+
+        $this->orders->ubahStatus($id, $status);
+
+        $_SESSION['flash_ok'] = 'Status pesanan #' . $id . ' berhasil diperbarui.';
+        $tujuan = '/admin/pesanan';
+        if (in_array($kembali, $valid, true)) {
+            $tujuan .= '?status=' . rawurlencode($kembali);
+        }
+
+        $this->redirect($tujuan);
     }
 
     /* =====================================================

@@ -1,0 +1,187 @@
+<?php
+/**
+ * View/admin/Pemesanan/pesanan_ad.php
+ * Daftar pesanan untuk admin, termasuk filter status revisi.
+ *
+ * Data dari OrderController@adminIndex:
+ *   $orders       => array baris pesanan
+ *   $total        => jumlah baris yang sedang ditampilkan
+ *   $filter       => status yang sedang difilter ('' = semua)
+ *   $jumlahStatus => array [status => jumlah]
+ *   $jumlahSemua  => jumlah seluruh pesanan
+ */
+$title      = 'Pesanan';
+$activePage = 'pesanan';
+
+$orders       = $orders ?? [];
+$total        = $total ?? count($orders);
+$filter       = $filter ?? '';
+$jumlahStatus = $jumlahStatus ?? [];
+$jumlahSemua  = $jumlahSemua ?? array_sum($jumlahStatus);
+
+$tabs = [
+    ''         => ['Semua',           $jumlahSemua],
+    'revisi'   => ['Revisi',          (int) ($jumlahStatus['revisi'] ?? 0)],
+    'diproses' => ['Diproses',        (int) ($jumlahStatus['diproses'] ?? 0)],
+    'dicetak'  => ['Dicetak',         (int) ($jumlahStatus['dicetak'] ?? 0)],
+    'selesai'  => ['Selesai',         (int) ($jumlahStatus['selesai'] ?? 0)],
+    'dibatalkan' => ['Dibatalkan',    (int) ($jumlahStatus['dibatalkan'] ?? 0)],
+];
+
+$labelStatus = [
+    'revisi'     => 'Revisi',
+    'diproses'   => 'Diproses',
+    'dicetak'    => 'Dicetak',
+    'selesai'    => 'Selesai',
+    'dibatalkan' => 'Dibatalkan',
+];
+
+require __DIR__ . '/../layout/header.php';
+?>
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Pesanan</h1>
+        <p class="page-sub">Pantau pesanan customer dan tangani permintaan revisi.</p>
+    </div>
+</div>
+
+<?php if (!empty($jumlahStatus['revisi'])): ?>
+    <div class="admin-alert admin-alert-revisi" role="status">
+        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+        <span>
+            Ada <strong><?= (int) $jumlahStatus['revisi'] ?></strong> pesanan yang meminta revisi.
+            <a href="<?= url('/admin/pesanan?status=revisi') ?>">Lihat sekarang</a>.
+        </span>
+    </div>
+<?php endif; ?>
+
+<div class="admin-card">
+    <div class="card-head">
+        <div>
+            <h2 class="card-title">Daftar Pesanan</h2>
+            <p class="card-sub">
+                Menampilkan <?= (int) $total ?> pesanan
+                <?= $filter !== '' ? 'dengan status "' . e($labelStatus[$filter] ?? $filter) . '"' : 'dari semua status' ?>.
+            </p>
+        </div>
+        <span class="price-tag">Total <?= (int) $jumlahSemua ?> pesanan</span>
+    </div>
+
+    <div class="filter-tabs" role="tablist" aria-label="Filter status pesanan">
+        <?php foreach ($tabs as $kunci => [$label, $jumlah]): ?>
+            <?php
+            $tautan = $kunci === ''
+                ? url('/admin/pesanan')
+                : url('/admin/pesanan?status=' . rawurlencode($kunci));
+            ?>
+            <a class="filter-tab <?= $filter === $kunci ? 'is-active' : '' ?>"
+               href="<?= $tautan ?>"
+               <?= $filter === $kunci ? 'aria-current="page"' : '' ?>>
+                <?= e($label) ?>
+                <span class="filter-count"><?= (int) $jumlah ?></span>
+            </a>
+        <?php endforeach; ?>
+    </div>
+
+    <?php if (empty($orders)): ?>
+        <div class="empty-state">
+            <i class="fa-regular fa-rectangle-list" aria-hidden="true"></i>
+            <h3>
+                <?= $filter === 'revisi' ? 'Tidak ada permintaan revisi' : 'Belum ada pesanan' ?>
+            </h3>
+            <p>
+                <?= $filter === 'revisi'
+                    ? 'Semua permintaan revisi sudah ditangani.'
+                    : 'Pesanan customer akan tampil di sini.' ?>
+            </p>
+            <?php if ($filter !== ''): ?>
+                <a class="btn btn-ghost" href="<?= url('/admin/pesanan') ?>">Lihat semua pesanan</a>
+            <?php endif; ?>
+        </div>
+    <?php else: ?>
+        <div class="table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th class="col-no">No</th>
+                        <th>Pesanan</th>
+                        <th>Produk</th>
+                        <th>Jumlah / Ukuran</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Waktu</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($orders as $i => $o): ?>
+                        <?php
+                        $status   = (string) $o['status'];
+                        $kelas    = 'order-badge is-' . $status;
+                        $waktu    = !empty($o['waktu'])
+                            ? date('d-m-Y', strtotime((string) $o['waktu']))
+                            : '-';
+                        ?>
+                        <tr>
+                            <td class="col-no"><?= $i + 1 ?></td>
+                            <td>
+                                <div class="product-name">
+                                    #<?= (int) $o['id_pesanan'] ?>
+                                    <small><?= e($o['nama_pembeli']) ?> &middot; <?= e($o['no_hp'] ?: '-') ?></small>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="desc-cell"><?= e($o['nama_produk']) ?></div>
+                            </td>
+                            <td>
+                                <div class="product-name">
+                                    <?= (int) $o['jumlah'] ?> pcs
+                                    <small><?= $o['ukuran'] !== '' ? e($o['ukuran']) : 'Tanpa ukuran' ?></small>
+                                </div>
+                            </td>
+                            <td><span class="price-tag"><?= rupiah($o['total_penjualan']) ?></span></td>
+                            <td>
+                                <span class="<?= e($kelas) ?>">
+                                    <?= e($labelStatus[$status] ?? $status) ?>
+                                </span>
+                            </td>
+                            <td><?= e($waktu) ?></td>
+                            <td>
+                                <div class="order-actions">
+                                    <?php if (!empty($o['catatan'])): ?>
+                                        <details class="order-note">
+                                            <summary class="icon-btn icon-btn-note" title="Lihat catatan">
+                                                <i class="fa-regular fa-message" aria-hidden="true"></i>
+                                                Catatan
+                                            </summary>
+                                            <p><?= nl2br(e($o['catatan'])) ?></p>
+                                        </details>
+                                    <?php endif; ?>
+
+                                    <form method="post" action="<?= url('/admin/pesanan/status') ?>" class="order-status-form">
+                                        <input type="hidden" name="id_pesanan" value="<?= (int) $o['id_pesanan'] ?>">
+                                        <input type="hidden" name="filter" value="<?= e($filter) ?>">
+                                        <select class="admin-input admin-select-sm" name="status" aria-label="Ubah status pesanan">
+                                            <?php foreach ($labelStatus as $nilai => $teks): ?>
+                                                <option value="<?= e($nilai) ?>" <?= $status === $nilai ? 'selected' : '' ?>>
+                                                    <?= e($teks) ?>
+                                                </option>
+                                            <?php endforeach; ?>
+                                        </select>
+                                        <button type="submit" class="icon-btn icon-btn-edit">
+                                            <i class="fa-solid fa-check" aria-hidden="true"></i>
+                                            Simpan
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    <?php endif; ?>
+</div>
+
+<?php require __DIR__ . '/../layout/footer.php'; ?>
