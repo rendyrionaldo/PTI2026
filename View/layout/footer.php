@@ -14,7 +14,7 @@ $footerSocialLinks = [
         <div class="footer-brand">
             <a href="<?= BASE_URL ?>/" class="brand">
                 <span class="brand-mark" aria-hidden="true">
-                    <img class="brand-logo" src="<?= BASE_URL ?>/Asset/Gambar/logo.png" alt="" onerror="this.hidden = true">
+                    <img class="brand-logo" src="<?= BASE_URL ?>/Asset/Gambar/logo.jpg" alt="" onerror="this.hidden = true">
                 </span>
                 <span class="brand-name">Air_Advinterior</span>
             </a>
