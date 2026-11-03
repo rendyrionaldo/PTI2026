@@ -105,25 +105,10 @@ class Product
         );
         $ringkasan = $hasil->fetch_assoc();
 
-        $termahal = $this->db->query(
-            'SELECT id_produk, nama_produk, harga
-               FROM produk
-              ORDER BY harga DESC, id_produk DESC
-              LIMIT 5'
-        );
-        $terbaru = $this->db->query(
-            'SELECT id_produk, nama_produk, harga
-               FROM produk
-              ORDER BY id_produk DESC
-              LIMIT 5'
-        );
-
         return [
             'total'            => (int) $ringkasan['total'],
             'harga_rata_rata'  => (int) round((float) $ringkasan['harga_rata_rata']),
             'harga_tertinggi'  => (int) $ringkasan['harga_tertinggi'],
-            'produk_termahal'  => $termahal->fetch_all(MYSQLI_ASSOC),
-            'produk_terbaru'   => $terbaru->fetch_all(MYSQLI_ASSOC),
         ];
     }
 }
