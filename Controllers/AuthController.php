@@ -270,11 +270,17 @@ class AuthController
             OTP_MASA_BERLAKU_MENIT
         );
 
-        kirim_otp((string) $user['email'], $kode, $konteks);
+        $terkirim = kirim_otp((string) $user['email'], $kode, $konteks);
 
         $_SESSION['otp_user_id'] = (int) $user['id'];
         $_SESSION['otp_purpose'] = $purpose;
         $_SESSION['otp_email']   = (string) $user['email'];
+
+        if ($terkirim) {
+            unset($_SESSION['flash_error']);
+        } else {
+            $_SESSION['flash_error'] = 'Kode OTP gagal dikirim ke email. Periksa konfigurasi SMTP di Config/mail.local.php.';
+        }
 
         if (OTP_TAMPILKAN_KODE) {
             $_SESSION['otp_debug_kode'] = $kode;
