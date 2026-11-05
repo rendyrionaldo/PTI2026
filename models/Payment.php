@@ -38,7 +38,7 @@ class Payment
             'SELECT ps.id_pesanan, ps.id_produk, ps.jumlah, ps.ukuran,
                     ps.catatan, ps.waktu,
                     ps.total_penjualan AS total, ps.status,
-                    ps.file_contoh, ps.no_hp,
+                    ps.file_contoh, ps.file_desain, ps.no_hp,
                     pr.nama_produk AS produk, pr.gambar,
                     pb.status_bayar, pb.bukti_bayar, pb.tanggal_bayar
                FROM pesanan ps
@@ -116,7 +116,7 @@ class Payment
         $stmtPesanan->execute();
         $pesanan = $stmtPesanan->get_result()->fetch_assoc();
 
-        if (!$pesanan || $pesanan['status'] !== 'diproses') {
+        if (!$pesanan || !in_array($pesanan['status'], ['diproses', 'desain selesai'], true)) {
             $this->db->rollback();
             return false;
         }
@@ -148,6 +148,50 @@ class Payment
         $this->db->commit();
 
         return true;
+    }
+
+    /**
+     * Verifikasi pembayaran sekaligus memindahkan status pesanan ke 'dicetak'.
+     * Dijalankan dalam satu transaksi agar status tidak pernah setengah berubah.
+     */
+    public function verifikasi(int $idPembayaran): bool
+    {
+        $this->db->begin_transaction();
+
+        try {
+            $stmt = $this->db->prepare(
+                'SELECT id_pemesanan FROM pembayaran WHERE id_pembayaran = ? FOR UPDATE'
+            );
+            $stmt->bind_param('i', $idPembayaran);
+            $stmt->execute();
+            $row = $stmt->get_result()->fetch_assoc();
+
+            if (!$row) {
+                $this->db->rollback();
+                return false;
+            }
+
+            $idPesanan = (int) $row['id_pemesanan'];
+
+            $stmtBayar = $this->db->prepare(
+                "UPDATE pembayaran SET status_bayar = 'diverifikasi' WHERE id_pembayaran = ?"
+            );
+            $stmtBayar->bind_param('i', $idPembayaran);
+            $stmtBayar->execute();
+
+            $stmtPesanan = $this->db->prepare(
+                "UPDATE pesanan SET status = 'dicetak' WHERE id_pesanan = ?"
+            );
+            $stmtPesanan->bind_param('i', $idPesanan);
+            $stmtPesanan->execute();
+
+            $this->db->commit();
+            return true;
+        } catch (Throwable $e) {
+            $this->db->rollback();
+            error_log('Verifikasi pembayaran gagal: ' . $e->getMessage());
+            return false;
+        }
     }
 
     /** Perbarui status sesuai nilai enum database. */

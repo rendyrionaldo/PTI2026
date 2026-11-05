@@ -578,3 +578,24 @@
 
 .lencana-revisi { background: #fdf0e3; color: #8a5a12; }
 .lencana-cetak  { background: #eef3f7; color: #4a5f70; }
+.lencana-desain { background: #eae6fb; color: #4f3aa8; }
+
+.pesanan-note-desain {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: var(--r-md);
+    background: #eef7ff;
+    border: 1px solid #cadff5;
+    color: #1f4f7a;
+    font-size: .88rem;
+    font-weight: 600;
+    max-width: 58ch;
+}
+
+.pesanan-note-desain i {
+    margin-top: 3px;
+    flex: 0 0 auto;
+}

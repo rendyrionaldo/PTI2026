@@ -1808,11 +1808,12 @@ textarea {
     white-space: nowrap;
 }
 
-.order-badge.is-revisi      { background: #fdf0e3; color: #8a5a12; }
-.order-badge.is-diproses    { background: #e9f2ff; color: #1f6fd1; }
-.order-badge.is-dicetak     { background: #eef3f7; color: #4a5f70; }
-.order-badge.is-selesai     { background: #e3f8ef; color: #136b45; }
-.order-badge.is-dibatalkan  { background: #fdeaea; color: #c23b3b; }
+.order-badge.is-revisi        { background: #fdf0e3; color: #8a5a12; }
+.order-badge.is-diproses      { background: #e9f2ff; color: #1f6fd1; }
+.order-badge.is-desain-selesai { background: #eae6fb; color: #4f3aa8; }
+.order-badge.is-dicetak       { background: #eef3f7; color: #4a5f70; }
+.order-badge.is-selesai       { background: #e3f8ef; color: #136b45; }
+.order-badge.is-dibatalkan    { background: #fdeaea; color: #c23b3b; }
 
 .order-actions {
     display: flex;
@@ -2296,4 +2297,109 @@ textarea {
     background: #f7f2e8;
     color: #8a5a12;
     border-color: #eddfc4;
+}
+
+/* ---------- Kelola file desain pesanan ---------- */
+.icon-btn-design {
+    background: #edf3ff;
+    color: #2f5fa8;
+    border-color: #d3e0f8;
+}
+
+.design-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--admin-green);
+    margin-left: 2px;
+}
+
+.order-design p {
+    max-width: 300px;
+}
+
+.design-current {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: var(--admin-radius-sm);
+    background: #f2f8f5;
+    border: 1px solid #cfe8da;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.design-current a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #136b45;
+    font-weight: 600;
+    word-break: break-all;
+}
+
+.design-remove {
+    border: none;
+    background: #fdeaea;
+    color: #c23b3b;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    cursor: pointer;
+    flex: 0 0 auto;
+}
+
+.design-remove:hover {
+    background: #f8d7d7;
+}
+
+.design-empty {
+    font-size: 12px;
+    color: #8a5a12;
+    background: #fdf7ee;
+    border: 1px solid #f0d3ac;
+    border-radius: var(--admin-radius-sm);
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    max-width: 300px;
+}
+
+.design-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    max-width: 320px;
+}
+
+.design-file {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 6px 10px;
+    border: 1px dashed #b9cdd0;
+    border-radius: var(--admin-radius-sm);
+    background: #fff;
+    cursor: pointer;
+    font-size: 12px;
+    max-width: 200px;
+}
+
+.design-file input[type="file"] {
+    display: none;
+}
+
+.design-file-txt {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.design-hint {
+    flex-basis: 100%;
+    font-size: 11px;
+    color: var(--admin-muted);
 }
