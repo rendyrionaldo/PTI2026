@@ -127,7 +127,6 @@ Setiap model berisi operasi database untuk satu bagian data. Model admin dan cus
 |---|---|
 | `Public/.htaccess` | Mengarahkan request yang bukan file/folder fisik ke `app.php` melalui Apache `mod_rewrite`. |
 | `Public/app.php` | Front controller yang dipakai rewrite: memulai sesi, menerapkan pemeriksaan akses, memetakan route, dan memanggil controller/view. |
-| `Public/index.php` | Front controller alternatif yang masih dipertahankan; aturan rewrite saat ini menunjuk ke `app.php`. |
 | `Public/Asset/CSS/style.css` | Reset, variabel global, tipografi, dan aturan dasar bersama. |
 | `Public/Asset/CSS/front_style.css` | Header, navigasi, banner, arsip video, dan footer customer. |
 | `Public/Asset/CSS/front_pages.css` | Halaman customer/auth seperti produk, form, pesanan, pembayaran, dan halaman informasi. |
@@ -192,6 +191,6 @@ Periksa isi SQL dan kondisi skema database terlebih dahulu sebelum menjalankan m
 - Label status pembayaran dan status pesanan di riwayat pesanan dibuat jelas; lencana status pesanan menggunakan tampilan kapsul dengan warna sesuai tahapnya.
 - Kartu produk dibuat menyesuaikan ruang layar, dan area gambar membatasi gambar agar tidak meluber.
 - Folder model diseragamkan menjadi `Models/`, dengan referensi PHP disesuaikan.
-- File PHP kosong yang tidak digunakan dibersihkan. `Public/app.php` dan `Public/index.php` tetap dipertahankan; routing standar melalui `app.php`.
+- File PHP kosong dan front controller duplikat yang tidak digunakan dibersihkan. `Public/app.php` menjadi satu-satunya front controller sesuai aturan rewrite.
 - CSS dashboard lama/duplikat yang tidak dipakai dibersihkan sambil mempertahankan layout responsif dan tampilan dashboard yang aktif.
 - Kartu statistik “Rata-rata Harga” dan “Harga Tertinggi” dihapus dari dashboard; ringkasan produk kini hanya mengambil jumlah produk.
