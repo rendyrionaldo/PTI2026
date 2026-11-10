@@ -20,20 +20,22 @@ $jumlahStatus = $jumlahStatus ?? [];
 $jumlahSemua  = $jumlahSemua ?? array_sum($jumlahStatus);
 
 $tabs = [
-    ''           => ['Semua',      $jumlahSemua, 'fa-layer-group'],
-    'revisi'     => ['Revisi',     (int) ($jumlahStatus['revisi'] ?? 0), 'fa-rotate-left'],
-    'diproses'   => ['Diproses',   (int) ($jumlahStatus['diproses'] ?? 0), 'fa-hourglass-half'],
-    'dicetak'    => ['Dicetak',    (int) ($jumlahStatus['dicetak'] ?? 0), 'fa-print'],
-    'selesai'    => ['Selesai',    (int) ($jumlahStatus['selesai'] ?? 0), 'fa-circle-check'],
-    'dibatalkan' => ['Dibatalkan', (int) ($jumlahStatus['dibatalkan'] ?? 0), 'fa-ban'],
+    ''               => ['Semua',          $jumlahSemua, 'fa-layer-group'],
+    'revisi'         => ['Revisi',         (int) ($jumlahStatus['revisi'] ?? 0), 'fa-rotate-left'],
+    'diproses'       => ['Diproses',       (int) ($jumlahStatus['diproses'] ?? 0), 'fa-hourglass-half'],
+    'desain selesai' => ['Desain selesai', (int) ($jumlahStatus['desain selesai'] ?? 0), 'fa-palette'],
+    'dicetak'        => ['Dicetak',        (int) ($jumlahStatus['dicetak'] ?? 0), 'fa-print'],
+    'selesai'        => ['Selesai',        (int) ($jumlahStatus['selesai'] ?? 0), 'fa-circle-check'],
+    'dibatalkan'     => ['Dibatalkan',     (int) ($jumlahStatus['dibatalkan'] ?? 0), 'fa-ban'],
 ];
 
 $labelStatus = [
-    'revisi'     => 'Revisi',
-    'diproses'   => 'Diproses',
-    'dicetak'    => 'Dicetak',
-    'selesai'    => 'Selesai',
-    'dibatalkan' => 'Dibatalkan',
+    'revisi'         => 'Revisi',
+    'diproses'       => 'Diproses',
+    'desain selesai' => 'Desain selesai',
+    'dicetak'        => 'Dicetak',
+    'selesai'        => 'Selesai',
+    'dibatalkan'     => 'Dibatalkan',
 ];
 
 require __DIR__ . '/../layout/header.php';
@@ -119,7 +121,7 @@ require __DIR__ . '/../layout/header.php';
                     <?php foreach ($orders as $i => $o): ?>
                         <?php
                         $status   = (string) $o['status'];
-                        $kelas    = 'order-badge is-' . $status;
+                        $kelas    = 'order-badge is-' . str_replace(' ', '-', $status);
                         $waktu    = !empty($o['waktu'])
                             ? date('d-m-Y', strtotime((string) $o['waktu']))
                             : '-';
@@ -160,6 +162,55 @@ require __DIR__ . '/../layout/header.php';
                                         </details>
                                     <?php endif; ?>
 
+                                    <details class="order-note order-design">
+                                        <summary class="icon-btn icon-btn-design" title="Kelola file desain">
+                                            <i class="fa-solid fa-palette" aria-hidden="true"></i>
+                                            Desain
+                                            <?php if (!empty($o['file_desain'])): ?>
+                                                <span class="design-dot" aria-label="Sudah ada file desain"></span>
+                                            <?php endif; ?>
+                                        </summary>
+
+                                        <?php if (!empty($o['file_desain'])): ?>
+                                            <div class="design-current">
+                                                <a href="<?= upload_url($o['file_desain']) ?>" target="_blank" rel="noopener">
+                                                    <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+                                                    <?= e($o['file_desain']) ?>
+                                                </a>
+                                                <form method="post" action="<?= url('/admin/pesanan/desain/hapus') ?>"
+                                                      onsubmit="return confirm('Hapus file desain pesanan ini?');">
+                                                    <input type="hidden" name="id_pesanan" value="<?= (int) $o['id_pesanan'] ?>">
+                                                    <input type="hidden" name="filter" value="<?= e($filter) ?>">
+                                                    <button type="submit" class="design-remove" title="Hapus file desain">
+                                                        <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        <?php else: ?>
+                                            <p class="design-empty">Belum ada file desain.</p>
+                                        <?php endif; ?>
+
+                                        <?php if ($status !== 'dibatalkan'): ?>
+                                            <form class="design-form" method="post"
+                                                  action="<?= url('/admin/pesanan/desain') ?>"
+                                                  enctype="multipart/form-data">
+                                                <input type="hidden" name="id_pesanan" value="<?= (int) $o['id_pesanan'] ?>">
+                                                <input type="hidden" name="filter" value="<?= e($filter) ?>">
+                                                <label class="design-file">
+                                                    <input type="file" name="file_desain"
+                                                           accept=".jpg,.jpeg,.png,.pdf" required
+                                                           data-design-input>
+                                                    <span class="design-file-txt" data-design-label>Pilih file desain</span>
+                                                </label>
+                                                <button type="submit" class="icon-btn icon-btn-edit">
+                                                    <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+                                                    Unggah
+                                                </button>
+                                                <small class="design-hint">JPG, PNG, atau PDF. Maks. 5 MB.</small>
+                                            </form>
+                                        <?php endif; ?>
+                                    </details>
+
                                     <form method="post" action="<?= url('/admin/pesanan/status') ?>" class="order-status-form">
                                         <input type="hidden" name="id_pesanan" value="<?= (int) $o['id_pesanan'] ?>">
                                         <input type="hidden" name="filter" value="<?= e($filter) ?>">
@@ -186,3 +237,14 @@ require __DIR__ . '/../layout/header.php';
 </div>
 
 <?php require __DIR__ . '/../layout/footer.php'; ?>
+
+<script>
+document.querySelectorAll('[data-design-input]').forEach(function (input) {
+    input.addEventListener('change', function () {
+        const label = input.closest('.design-file')?.querySelector('[data-design-label]');
+        if (!label) return;
+        label.textContent = input.files.length ? input.files[0].name : 'Pilih file desain';
+    });
+});
+</script>
+

@@ -68,6 +68,8 @@ return [
         '/admin/admin/destroy'  => 'AdminController@destroy',
         '/admin/pembayaran/status' => 'PaymentController@updateStatus',
         '/admin/pesanan/status'    => 'OrderController@adminUpdateStatus',
+        '/admin/pesanan/desain'    => 'OrderController@adminUploadDesain',
+        '/admin/pesanan/desain/hapus' => 'OrderController@adminHapusDesain',
 
         // Pesanan customer
         '/pesanan'        => 'OrderController@index',

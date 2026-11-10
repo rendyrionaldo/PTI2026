@@ -84,6 +84,7 @@ function lencana_status(string $status): array
         'pending'             => ['Menunggu',           'lencana-tunggu'],
         'revisi'              => ['Revisi',              'lencana-revisi'],
         'diproses'            => ['Diproses',            'lencana-kerja'],
+        'desain selesai'      => ['Desain selesai',      'lencana-desain'],
         'dicetak'             => ['Dicetak',             'lencana-cetak'],
         'menunggu_pembayaran' => ['Menunggu pembayaran', 'lencana-tunggu'],
         'menunggu_verifikasi' => ['Menunggu verifikasi', 'lencana-verif'],
@@ -98,10 +99,10 @@ function lencana_status(string $status): array
 function boleh(string $aksi, string $status): bool
 {
     $aturan = [
-        'bayar'    => ['menunggu_pembayaran', 'diproses'],
+        'bayar'    => ['menunggu_pembayaran', 'diproses', 'desain selesai'],
         'edit'     => ['menunggu_pembayaran', 'menunggu_verifikasi', 'diproses'],
         'batalkan' => ['menunggu_pembayaran', 'menunggu_verifikasi', 'diproses'],
-        'revisi'   => ['diproses', 'selesai'],
+        'revisi'   => ['diproses', 'desain selesai', 'selesai'],
     ];
     return in_array($status, $aturan[$aksi] ?? [], true);
 }

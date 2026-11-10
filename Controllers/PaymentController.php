@@ -125,7 +125,14 @@ class PaymentController
             $this->redirect('/admin/pembayaran');
         }
 
-        $_SESSION['flash_ok'] = 'Status pembayaran berhasil diperbarui.';
+        if ($status === 'diverifikasi') {
+            // Pembayaran diterima: pesanan otomatis masuk tahap cetak.
+            $this->payments->verifikasi($idPembayaran);
+            $_SESSION['flash_ok'] = 'Pembayaran diverifikasi. Status pesanan otomatis menjadi "dicetak".';
+        } else {
+            $_SESSION['flash_ok'] = 'Status pembayaran berhasil diperbarui.';
+        }
+
         $this->redirect('/admin/pembayaran');
     }
 
@@ -164,7 +171,7 @@ class PaymentController
 
     private function bisaBayar(array $order): bool
     {
-        return $order['status'] === 'diproses'
+        return in_array($order['status'], ['diproses', 'desain selesai'], true)
             && (empty($order['status_bayar']) || $order['status_bayar'] === 'ditolak');
     }
 

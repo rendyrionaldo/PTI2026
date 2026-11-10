@@ -55,7 +55,9 @@ require __DIR__ . '/../layout/header.php';
                 'ditolak' => 'fa-circle-xmark',
                 default => $o['status'] === 'dibatalkan' ? 'fa-ban' : 'fa-clock',
             };
-            $bisaBayar = $o['status'] === 'diproses'
+            $bisaBayar = in_array($o['status'], ['diproses', 'desain selesai'], true)
+                && (empty($statusBayar) || $statusBayar === 'ditolak');
+            $menungguBayarDesain = $o['status'] === 'desain selesai'
                 && (empty($statusBayar) || $statusBayar === 'ditolak');
             $bisaEdit  = boleh('edit', $o['status']);
             $bisaRevisi = boleh('revisi', $o['status']);
@@ -84,10 +86,25 @@ require __DIR__ . '/../layout/header.php';
                             <p class="pesanan-catatan"><?= e($o['catatan']) ?></p>
                         <?php endif; ?>
 
+                        <?php if ($menungguBayarDesain): ?>
+                            <p class="pesanan-note-desain">
+                                <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                                Silakan lakukan pembayaran jika desain telah sesuai untuk dicetak.
+                            </p>
+                        <?php endif; ?>
+
                         <div class="pesanan-berkas">
                             <span>File contoh:
                                 <?php if ($o['file_contoh']): ?>
                                     <a href="<?= upload_url($o['file_contoh']) ?>" target="_blank" rel="noopener">Lihat</a>
+                                <?php else: ?>tidak ada<?php endif; ?>
+                            </span>
+                        </div>
+
+                        <div class="pesanan-berkas">
+                            <span>File Desain:
+                                <?php if ($o['file_desain']): ?>
+                                    <a href="<?= upload_url($o['file_desain']) ?>" target="_blank" rel="noopener">Lihat</a>
                                 <?php else: ?>tidak ada<?php endif; ?>
                             </span>
                         </div>

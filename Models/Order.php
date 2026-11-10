@@ -10,11 +10,12 @@
 
 class Pesanan
 {
-    public const STATUS_REVISI     = 'revisi';
-    public const STATUS_DIPROSES   = 'diproses';
-    public const STATUS_DICETAK    = 'dicetak';
-    public const STATUS_SELESAI    = 'selesai';
-    public const STATUS_DIBATALKAN = 'dibatalkan';
+    public const STATUS_REVISI         = 'revisi';
+    public const STATUS_DIPROSES       = 'diproses';
+    public const STATUS_DESAIN_SELESAI = 'desain selesai';
+    public const STATUS_DICETAK        = 'dicetak';
+    public const STATUS_SELESAI        = 'selesai';
+    public const STATUS_DIBATALKAN     = 'dibatalkan';
 
     private mysqli $db;
 
@@ -178,6 +179,47 @@ class Pesanan
         );
 
         return $stmt->execute();
+    }
+
+    /**
+     * Simpan nama file desain untuk sebuah pesanan.
+     * Bila $status diisi, status pesanan ikut diubah dalam satu query.
+     */
+    public function simpanDesain(int $id, string $namaFile, ?string $status = null): bool
+    {
+        if ($status === null) {
+            $stmt = $this->db->prepare(
+                'UPDATE pesanan SET file_desain = ? WHERE id_pesanan = ?'
+            );
+            $stmt->bind_param('si', $namaFile, $id);
+        } else {
+            $stmt = $this->db->prepare(
+                'UPDATE pesanan
+                    SET file_desain = ?,
+                        status = ?
+                  WHERE id_pesanan = ?'
+            );
+            $stmt->bind_param('ssi', $namaFile, $status, $id);
+        }
+
+        return $stmt->execute();
+    }
+
+    /** Ambil nama file desain yang tersimpan pada pesanan. */
+    public function namaDesain(int $id): ?string
+    {
+        $stmt = $this->db->prepare(
+            'SELECT file_desain FROM pesanan WHERE id_pesanan = ? LIMIT 1'
+        );
+        $stmt->bind_param('i', $id);
+        $stmt->execute();
+        $row = $stmt->get_result()->fetch_assoc();
+
+        if (!$row || $row['file_desain'] === null || $row['file_desain'] === '') {
+            return null;
+        }
+
+        return (string) $row['file_desain'];
     }
 
     /** Tambahkan desain untuk pesanan milik customer. */

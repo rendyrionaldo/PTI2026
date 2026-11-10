@@ -217,6 +217,7 @@ class OrderController
         $daftarStatus = [
             Pesanan::STATUS_REVISI,
             Pesanan::STATUS_DIPROSES,
+            Pesanan::STATUS_DESAIN_SELESAI,
             Pesanan::STATUS_DICETAK,
             Pesanan::STATUS_SELESAI,
             Pesanan::STATUS_DIBATALKAN,
@@ -252,6 +253,7 @@ class OrderController
         $valid = [
             Pesanan::STATUS_REVISI,
             Pesanan::STATUS_DIPROSES,
+            Pesanan::STATUS_DESAIN_SELESAI,
             Pesanan::STATUS_DICETAK,
             Pesanan::STATUS_SELESAI,
             Pesanan::STATUS_DIBATALKAN,
@@ -276,6 +278,74 @@ class OrderController
         }
 
         $this->redirect($tujuan);
+    }
+
+    /* =====================================================
+     * ADMIN - UNGGAH FILE DESAIN
+     * ===================================================== */
+    public function adminUploadDesain(): void
+    {
+        wajib_admin();
+
+        $id      = (int) ($_POST['id_pesanan'] ?? 0);
+        $kembali = trim((string) ($_POST['filter'] ?? ''));
+        $order   = $this->orders->cari($id);
+
+        if (!$order) {
+            $_SESSION['flash_error'] = 'Pesanan tidak ditemukan.';
+            $this->redirect('/admin/pesanan');
+        }
+
+        if ($order['status'] === Pesanan::STATUS_DIBATALKAN) {
+            $_SESSION['flash_error'] = 'Pesanan yang dibatalkan tidak dapat diberi file desain.';
+            $this->redirect($this->tautanAdmin($kembali));
+        }
+
+        [$namaFile, $error] = $this->unggahBerkas($_FILES['file_desain'] ?? null, 'desain');
+
+        if ($error !== null) {
+            $_SESSION['flash_error'] = $error;
+            $this->redirect($this->tautanAdmin($kembali));
+        }
+
+        $lama = $this->orders->namaDesain($id);
+        $this->orders->simpanDesain($id, $namaFile, Pesanan::STATUS_DESAIN_SELESAI);
+
+        if ($lama !== null) {
+            $this->hapusBerkasUpload($lama);
+        }
+
+        $_SESSION['flash_ok'] = 'File desain pesanan #' . $id
+            . ' berhasil diunggah. Status otomatis menjadi "desain selesai".';
+        $this->redirect($this->tautanAdmin($kembali));
+    }
+
+    /** Hapus file desain pada sebuah pesanan. */
+    public function adminHapusDesain(): void
+    {
+        wajib_admin();
+
+        $id      = (int) ($_POST['id_pesanan'] ?? 0);
+        $kembali = trim((string) ($_POST['filter'] ?? ''));
+        $order   = $this->orders->cari($id);
+
+        if (!$order) {
+            $_SESSION['flash_error'] = 'Pesanan tidak ditemukan.';
+            $this->redirect('/admin/pesanan');
+        }
+
+        $lama = $this->orders->namaDesain($id);
+
+        if ($lama === null) {
+            $_SESSION['flash_error'] = 'Pesanan ini belum memiliki file desain.';
+            $this->redirect($this->tautanAdmin($kembali));
+        }
+
+        $this->orders->simpanDesain($id, '');
+        $this->hapusBerkasUpload($lama);
+
+        $_SESSION['flash_ok'] = 'File desain pesanan #' . $id . ' berhasil dihapus.';
+        $this->redirect($this->tautanAdmin($kembali));
     }
 
     /* =====================================================
@@ -313,6 +383,7 @@ class OrderController
             'catatan'     => (string) ($p['catatan'] ?? ''),
             'no_hp'       => (string) ($p['no_hp'] ?? ''),
             'file_contoh' => $p['file_contoh'] !== null ? (string) $p['file_contoh'] : '',
+            'file_desain' => $p['file_desain'] !== null ? (string) $p['file_desain'] : '',
             'status'      => (string) $p['status'],
             'status_bayar' => null,
         ];
@@ -344,7 +415,7 @@ class OrderController
     }
 
     /**
-     * Unggah file contoh pesanan ke Public/Upload.
+     * Unggah file contoh pesanan (opsional) ke Public/Upload.
      * @return array{0: ?string, 1: ?string} [nama file, pesan error]
      */
     private function unggahFileContoh(?array $file): array
@@ -353,12 +424,25 @@ class OrderController
             return [null, null];
         }
 
+        return $this->unggahBerkas($file, 'pesanan');
+    }
+
+    /**
+     * Unggah berkas pesanan (contoh/desain) ke Public/Upload.
+     * @return array{0: ?string, 1: ?string} [nama file, pesan error]
+     */
+    private function unggahBerkas(?array $file, string $awalan): array
+    {
+        if (!$file || ($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+            return [null, 'Pilih file terlebih dahulu.'];
+        }
+
         if (($file['error'] ?? UPLOAD_ERR_OK) !== UPLOAD_ERR_OK) {
-            return [null, 'File contoh gagal diunggah. Coba lagi.'];
+            return [null, 'File gagal diunggah. Coba lagi.'];
         }
 
         if (($file['size'] ?? 0) < 1 || ($file['size'] ?? 0) > self::MAX_UPLOAD_SIZE) {
-            return [null, 'Ukuran file contoh maksimal 5 MB.'];
+            return [null, 'Ukuran file maksimal 5 MB.'];
         }
 
         if (!is_uploaded_file($file['tmp_name'])) {
@@ -374,7 +458,7 @@ class OrderController
         ];
 
         if (!isset($izin[$mime])) {
-            return [null, 'Format file contoh harus JPG, PNG, atau PDF.'];
+            return [null, 'Format file harus JPG, PNG, atau PDF.'];
         }
 
         $folder = dirname(__DIR__) . '/Public/Upload';
@@ -382,12 +466,38 @@ class OrderController
             return [null, 'Folder upload tidak dapat dibuat.'];
         }
 
-        $nama = 'pesanan_' . date('Ymd_His') . '_' . bin2hex(random_bytes(4)) . '.' . $izin[$mime];
+        $nama = $awalan . '_' . date('Ymd_His') . '_' . bin2hex(random_bytes(4)) . '.' . $izin[$mime];
         if (!move_uploaded_file($file['tmp_name'], $folder . '/' . $nama)) {
-            return [null, 'File contoh gagal disimpan.'];
+            return [null, 'File gagal disimpan.'];
         }
 
         return [$nama, null];
+    }
+
+    /** Hapus berkas dari Public/Upload. */
+    private function hapusBerkasUpload(string $nama): void
+    {
+        $path = dirname(__DIR__) . '/Public/Upload/' . basename($nama);
+        if (is_file($path)) {
+            @unlink($path);
+        }
+    }
+
+    /** Tautan kembali ke daftar pesanan admin sambil mempertahankan filter. */
+    private function tautanAdmin(string $filter): string
+    {
+        $valid = [
+            Pesanan::STATUS_REVISI,
+            Pesanan::STATUS_DIPROSES,
+            Pesanan::STATUS_DESAIN_SELESAI,
+            Pesanan::STATUS_DICETAK,
+            Pesanan::STATUS_SELESAI,
+            Pesanan::STATUS_DIBATALKAN,
+        ];
+
+        return in_array($filter, $valid, true)
+            ? '/admin/pesanan?status=' . rawurlencode($filter)
+            : '/admin/pesanan';
     }
 
     /** Hapus file contoh lama dari Public/Upload. */
