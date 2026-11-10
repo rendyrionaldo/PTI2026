@@ -28,7 +28,16 @@ require __DIR__ . '/../layout/header.php';
     <?php else: ?>
     <div class="daftar-pesanan">
         <?php foreach ($orders as $o):
-            [$labelStatus] = lencana_status($o['status']);
+            [$labelStatus, $kelasStatus] = lencana_status($o['status']);
+            $ikonStatus = match ($o['status']) {
+                'revisi' => 'fa-rotate-left',
+                'diproses', 'dikerjakan' => 'fa-gear',
+                'dicetak' => 'fa-print',
+                'menunggu_verifikasi' => 'fa-hourglass-half',
+                'selesai' => 'fa-circle-check',
+                'dibatalkan' => 'fa-ban',
+                default => 'fa-clock',
+            };
             $statusBayar = $o['status_bayar'];
             $labelPembayaran = match ($statusBayar) {
                 'menunggu verifikasi' => 'Menunggu verifikasi',
@@ -59,11 +68,16 @@ require __DIR__ . '/../layout/header.php';
                         <h2 class="pesanan-nama"><?= e($o['produk']) ?></h2>
                         <p class="pesanan-nomor">Pesanan #<?= (int) $o['id_pesanan'] ?> &middot; <?= e($o['jumlah']) ?> pcs</p>
                         <p class="pesanan-status">
+                            <span class="pesanan-label-status">Status pembayaran:</span>
                             <span class="status-pembayaran <?= $kelasPembayaran ?>" role="status">
                                 <i class="fa-solid <?= $ikonPembayaran ?>" aria-hidden="true"></i>
                                 <?= e($labelPembayaran) ?>
                             </span>
-                            <span class="pesanan-tahap">Status pesanan: <?= e($labelStatus) ?></span>
+                            <span class="pesanan-label-status">Status pesanan:</span>
+                            <span class="status-pesanan <?= e($kelasStatus) ?>" role="status">
+                                <i class="fa-solid <?= $ikonStatus ?>" aria-hidden="true"></i>
+                                <?= e($labelStatus) ?>
+                            </span>
                         </p>
 
                         <?php if (!empty($o['catatan'])): ?>

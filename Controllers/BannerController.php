@@ -4,8 +4,8 @@
  * Halaman banner untuk customer dan CRUD banner untuk admin.
  */
 
-require_once __DIR__ . '/../models/Banner.php';
-require_once __DIR__ . '/../models/Video.php';
+require_once __DIR__ . '/../Models/Banner.php';
+require_once __DIR__ . '/../Models/Video.php';
 
 class BannerController
 {

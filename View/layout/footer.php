@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../../models/StoreInfo.php';
+require_once __DIR__ . '/../../Models/StoreInfo.php';
 $footerMedia = (new StoreInfo())->mediaSosial();
 $footerSocialLinks = [
     ['link_ig', 'Instagram', 'fa-brands fa-instagram'],

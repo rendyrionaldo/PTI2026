@@ -26,6 +26,7 @@
     --font-main: 'Montserrat', sans-serif;
 }
 
+/* ---------- Reset and base styles ---------- */
 *,
 *::before,
 *::after {
@@ -66,6 +67,7 @@ ul {
     list-style: none;
 }
 
+/* ---------- Shared utilities ---------- */
 /* Pembungkus konten agar rapi di layar lebar */
 .container {
     width: 100%;

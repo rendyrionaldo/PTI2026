@@ -19,7 +19,7 @@ $path   = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $path   = '/' . trim(substr($path, strlen(BASE_URL)), '/');
 $method = $_SERVER['REQUEST_METHOD'];
 
-// Logout: hapus sesi lalu kembali ke beranda (nanti pindah ke AuthController@logout)
+// Hapus sesi dan arahkan pengguna kembali ke beranda.
 if ($path === '/logout') {
     $_SESSION = [];
     session_destroy();

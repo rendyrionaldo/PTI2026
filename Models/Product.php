@@ -98,17 +98,12 @@ class Product
     public function ringkasanDashboard(): array
     {
         $hasil = $this->db->query(
-            'SELECT COUNT(*) AS total,
-                    COALESCE(AVG(harga), 0) AS harga_rata_rata,
-                    COALESCE(MAX(harga), 0) AS harga_tertinggi
-               FROM produk'
+            'SELECT COUNT(*) AS total FROM produk'
         );
         $ringkasan = $hasil->fetch_assoc();
 
         return [
-            'total'            => (int) $ringkasan['total'],
-            'harga_rata_rata'  => (int) round((float) $ringkasan['harga_rata_rata']),
-            'harga_tertinggi'  => (int) $ringkasan['harga_tertinggi'],
+            'total' => (int) $ringkasan['total'],
         ];
     }
 }

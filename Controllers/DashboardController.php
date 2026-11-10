@@ -4,9 +4,9 @@
  * Ringkasan untuk halaman dashboard admin.
  */
 
-require_once __DIR__ . '/../models/Product.php';
-require_once __DIR__ . '/../models/Order.php';
-require_once __DIR__ . '/../models/Admin.php';
+require_once __DIR__ . '/../Models/Product.php';
+require_once __DIR__ . '/../Models/Order.php';
+require_once __DIR__ . '/../Models/Admin.php';
 
 class DashboardController
 {

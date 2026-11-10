@@ -6,7 +6,7 @@
 
 return [
     'GET' => [
-        '/'       => 'BannerController@beranda',
+        '/'              => 'BannerController@beranda',
         '/produk'        => 'ProductController@index',
         '/produk/detail' => 'ProductController@detail',
         '/pesanan'       => 'PaymentController@riwayat',

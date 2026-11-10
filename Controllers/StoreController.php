@@ -4,7 +4,7 @@
  * Informasi toko untuk halaman publik dan admin.
  */
 
-require_once __DIR__ . '/../models/StoreInfo.php';
+require_once __DIR__ . '/../Models/StoreInfo.php';
 
 class StoreController
 {

@@ -22,7 +22,7 @@ $method = $_SERVER['REQUEST_METHOD'];
 // Status login (nanti diisi AuthController saat login berhasil)
 $isLoggedIn = !empty($_SESSION['user_id']);
 
-// Logout: hapus sesi lalu kembali ke beranda (nanti pindah ke AuthController@logout)
+// Hapus sesi dan arahkan pengguna kembali ke beranda.
 if ($path === '/logout') {
     $_SESSION = [];
     session_destroy();

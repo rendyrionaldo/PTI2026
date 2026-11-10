@@ -43,28 +43,6 @@ $maxPenjualan = max(1, (int) $omzetTertinggiHarian);
     </article>
 
     <article class="dashboard-stat">
-        <span class="dashboard-stat-icon dashboard-stat-icon-green">
-            <i class="fa-solid fa-money-bill-wave" aria-hidden="true"></i>
-        </span>
-        <div>
-            <p class="dashboard-stat-label">Rata-rata Harga</p>
-            <p class="dashboard-stat-value dashboard-stat-value-price"><?= rupiah($dashboard['harga_rata_rata']) ?></p>
-            <p class="dashboard-stat-note">Dihitung dari seluruh produk</p>
-        </div>
-    </article>
-
-    <article class="dashboard-stat">
-        <span class="dashboard-stat-icon dashboard-stat-icon-blue">
-            <i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i>
-        </span>
-        <div>
-            <p class="dashboard-stat-label">Harga Tertinggi</p>
-            <p class="dashboard-stat-value dashboard-stat-value-price"><?= rupiah($dashboard['harga_tertinggi']) ?></p>
-            <p class="dashboard-stat-note">Harga produk paling tinggi</p>
-        </div>
-    </article>
-
-    <article class="dashboard-stat">
         <span class="dashboard-stat-icon dashboard-stat-icon-blue">
             <i class="fa-solid fa-receipt" aria-hidden="true"></i>
         </span>

@@ -3,7 +3,7 @@
  * Halaman video customer dan pengelolaan video untuk admin.
  */
 
-require_once __DIR__ . '/../models/Video.php';
+require_once __DIR__ . '/../Models/Video.php';
 
 class VideoController
 {

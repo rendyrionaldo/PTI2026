@@ -1,4 +1,5 @@
-/* Header, navigasi, banner, arsip video, dan footer customer. */
+/* Shared customer layout: header, navigation, banner, archive, and footer. */
+/* ---------- Notifications ---------- */
 
 .flash-message {
     display: flex;
@@ -25,6 +26,7 @@
     background: #fff3f3;
 }
 
+/* ---------- Customer header and navigation ---------- */
 .site-header {
     position: relative;
     z-index: 10;
@@ -595,6 +597,7 @@
 }
 
 @media (max-width: 768px) {
+    /* ---------- Tablet layout ---------- */
     .arsip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
     .header-top { padding-block: 14px; }
@@ -635,6 +638,7 @@
 }
 
 @media (max-width: 520px) {
+    /* ---------- Mobile layout ---------- */
     :root { --container-pad: 16px; }
     .arsip-grid { grid-template-columns: 1fr; }
     .brand-mark { width: 44px; height: 44px; }
@@ -649,6 +653,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    /* ---------- Reduced motion ---------- */
     .nav-list a,
     .slider-track,
     .slider-btn,

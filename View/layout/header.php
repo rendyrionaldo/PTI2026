@@ -24,7 +24,7 @@ unset($_SESSION['flash_ok'], $_SESSION['flash_error']);
 
     <link rel="stylesheet" href="<?= BASE_URL ?>/Asset/CSS/style.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/Asset/CSS/front_style.css?v=20261028-2">
-    <link rel="stylesheet" href="<?= BASE_URL ?>/Asset/CSS/front_pages.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/Asset/CSS/front_pages.css?v=20261110-1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
