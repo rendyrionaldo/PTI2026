@@ -151,67 +151,70 @@ class Payment
     }
 
     /**
-     * Verifikasi pembayaran sekaligus memindahkan status pesanan ke 'dicetak'.
-     * Dijalankan dalam satu transaksi agar status tidak pernah setengah berubah.
+     * Finalisasi pembayaran yang masih menunggu verifikasi.
+     * Perubahan pembayaran dan status pesanan saat diverifikasi berjalan atomik.
      */
-    public function verifikasi(int $idPembayaran): bool
+    public function ubahStatus(int $idPembayaran, string $status): bool
     {
-        $this->db->begin_transaction();
+        if ($idPembayaran < 1 || !in_array($status, ['diverifikasi', 'ditolak'], true)) {
+            return false;
+        }
 
+        $transaksiAktif = false;
         try {
+            $this->db->begin_transaction();
+            $transaksiAktif = true;
+
             $stmt = $this->db->prepare(
-                'SELECT id_pemesanan FROM pembayaran WHERE id_pembayaran = ? FOR UPDATE'
+                'SELECT id_pemesanan, status_bayar
+                   FROM pembayaran
+                  WHERE id_pembayaran = ?
+                  FOR UPDATE'
             );
             $stmt->bind_param('i', $idPembayaran);
             $stmt->execute();
-            $row = $stmt->get_result()->fetch_assoc();
+            $pembayaran = $stmt->get_result()->fetch_assoc();
 
-            if (!$row) {
+            if (!$pembayaran || $pembayaran['status_bayar'] !== 'menunggu verifikasi') {
                 $this->db->rollback();
+                $transaksiAktif = false;
                 return false;
             }
 
-            $idPesanan = (int) $row['id_pemesanan'];
-
-            $stmtBayar = $this->db->prepare(
-                "UPDATE pembayaran SET status_bayar = 'diverifikasi' WHERE id_pembayaran = ?"
+            $stmtUpdate = $this->db->prepare(
+                "UPDATE pembayaran
+                    SET status_bayar = ?
+                  WHERE id_pembayaran = ?
+                    AND status_bayar = 'menunggu verifikasi'"
             );
-            $stmtBayar->bind_param('i', $idPembayaran);
-            $stmtBayar->execute();
+            $stmtUpdate->bind_param('si', $status, $idPembayaran);
+            $stmtUpdate->execute();
 
-            $stmtPesanan = $this->db->prepare(
-                "UPDATE pesanan SET status = 'dicetak' WHERE id_pesanan = ?"
-            );
-            $stmtPesanan->bind_param('i', $idPesanan);
-            $stmtPesanan->execute();
+            if ($stmtUpdate->affected_rows !== 1) {
+                $this->db->rollback();
+                $transaksiAktif = false;
+                return false;
+            }
+
+            if ($status === 'diverifikasi') {
+                $idPesanan = (int) $pembayaran['id_pemesanan'];
+                $stmtPesanan = $this->db->prepare(
+                    "UPDATE pesanan SET status = 'dicetak' WHERE id_pesanan = ?"
+                );
+                $stmtPesanan->bind_param('i', $idPesanan);
+                $stmtPesanan->execute();
+            }
 
             $this->db->commit();
+            $transaksiAktif = false;
             return true;
         } catch (Throwable $e) {
-            $this->db->rollback();
-            error_log('Verifikasi pembayaran gagal: ' . $e->getMessage());
+            if ($transaksiAktif) {
+                $this->db->rollback();
+            }
+            error_log('Perubahan status pembayaran gagal: ' . $e->getMessage());
             return false;
         }
-    }
-
-    /** Perbarui status sesuai nilai enum database. */
-    public function ubahStatus(int $idPembayaran, string $status): bool
-    {
-        $stmt = $this->db->prepare(
-            'UPDATE pembayaran
-                SET status_bayar = ?
-              WHERE id_pembayaran = ?'
-        );
-        $stmt->bind_param('si', $status, $idPembayaran);
-        $stmt->execute();
-
-        $stmtAda = $this->db->prepare(
-            'SELECT id_pembayaran FROM pembayaran WHERE id_pembayaran = ? LIMIT 1'
-        );
-        $stmtAda->bind_param('i', $idPembayaran);
-        $stmtAda->execute();
-
-        return (bool) $stmtAda->get_result()->fetch_assoc();
     }
 
     /** Ambil nama file bukti untuk endpoint admin yang terproteksi. */

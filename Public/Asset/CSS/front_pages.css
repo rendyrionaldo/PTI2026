@@ -254,7 +254,7 @@
 
 .grid-produk {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
     gap: 24px;
 }
 .produk-kartu {
@@ -422,16 +422,18 @@
     font-size: .88rem;
 }
 .pesanan-bawah {
+    padding: 14px 20px;
+    background: #f7fafa;
+    border-top: 1px solid var(--line);
+}
+.pesanan-aksi {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
     justify-content: flex-end;
     gap: 10px;
-    padding: 14px 20px;
-    background: #f7fafa;
-    border-top: 1px solid var(--line);
 }
-.pesanan-bawah form { display: inline; }
+.pesanan-aksi > form { display: inline; }
 
 /* ---------- Ringkasan pesanan (edit & bayar) ---------- */
 .ringkas {
@@ -532,7 +534,15 @@
     .panel { padding: 20px; }
     .baris-dua { grid-template-columns: 1fr; }
     .info-baris { grid-template-columns: 1fr; }
-    .pesanan-bawah .tombol, .aksi-form .tombol { flex: 1; }
+    .pesanan-bawah { padding: 14px; }
+    .pesanan-aksi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pesanan-aksi > form,
+    .pesanan-aksi > a,
+    .pesanan-aksi > .revisi-box { min-width: 0; }
+    .pesanan-aksi > form .tombol,
+    .pesanan-aksi > a,
+    .pesanan-aksi > .revisi-box > summary { width: 100%; }
+    .pesanan-aksi > .revisi-box[open] { grid-column: 1 / -1; }
     .rekening-nomor strong { font-size: 1.2rem; }
 }
 @media (max-width: 768px) {
@@ -544,7 +554,12 @@
 
 /* ---------- Revisi pesanan (customer) ---------- */
 .revisi-box {
-    display: inline-block;
+    flex: 0 1 auto;
+    max-width: 100%;
+}
+
+.revisi-box[open] {
+    flex: 1 0 100%;
 }
 
 .revisi-box > summary {
@@ -552,6 +567,7 @@
     cursor: pointer;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
 }
 
@@ -560,26 +576,33 @@
 }
 
 .revisi-form {
+    display: grid;
+    gap: 12px;
+    width: 100%;
     margin-top: 12px;
-    padding: 14px;
+    padding: 18px;
     border: 1px solid var(--line);
     border-radius: var(--r-md);
-    background: #f7fafa;
-    min-width: 280px;
-    max-width: 420px;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(0, 74, 80, .06);
     text-align: left;
 }
 
 .revisi-label {
-    display: block;
+    display: grid;
+    gap: 4px;
     font-size: .84rem;
     font-weight: 600;
-    margin-bottom: 6px;
+}
+
+.revisi-label .hint {
+    display: block;
 }
 
 .revisi-form .textarea {
     width: 100%;
-    margin-bottom: 10px;
+    min-width: 0;
+    margin: 0;
 }
 
 .revisi-aksi {

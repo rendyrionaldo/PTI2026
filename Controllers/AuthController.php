@@ -28,7 +28,7 @@ class AuthController
 
         if (!$user || !password_verify($password, $user['password'])) {
             $error = 'Username atau password salah.';
-            $old   = ['username' => $username];
+            $old   = ['username' => $user ? $username : ''];
             require VIEW_PATH . 'auth/login.php';
             return;
         }

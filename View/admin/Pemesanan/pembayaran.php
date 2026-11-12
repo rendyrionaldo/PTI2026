@@ -7,7 +7,7 @@ $title      = 'Pembayaran';
 $activePage = 'pembayaran';
 $payments   = $payments ?? [];
 $total      = $total ?? count($payments);
-$statusPembayaran = ['menunggu verifikasi', 'diverifikasi', 'ditolak'];
+$statusPembayaran = ['diverifikasi', 'ditolak'];
 
 require __DIR__ . '/../layout/header.php';
 ?>
@@ -76,28 +76,28 @@ require __DIR__ . '/../layout/header.php';
                             </td>
                             <td><?= e($payment['status_bayar']) ?></td>
                             <td>
-                                <form class="payment-status-form" method="post"
-                                      action="<?= url('/admin/pembayaran/status') ?>">
-                                    <input type="hidden" name="id_pembayaran"
-                                           value="<?= (int) $payment['id_pembayaran'] ?>">
-                                    <label class="sr-only"
-                                           for="status-pembayaran-<?= (int) $payment['id_pembayaran'] ?>">
-                                        Status pembayaran pesanan #<?= (int) $payment['id_pemesanan'] ?>
-                                    </label>
-                                    <select class="admin-input"
-                                            id="status-pembayaran-<?= (int) $payment['id_pembayaran'] ?>"
-                                            name="status_bayar">
-                                        <?php foreach ($statusPembayaran as $status): ?>
-                                            <option value="<?= e($status) ?>"
-                                                <?= $payment['status_bayar'] === $status ? 'selected' : '' ?>>
-                                                <?= e(ucfirst($status)) ?>
-                                            </option>
-                                        <?php endforeach; ?>
-                                    </select>
-                                    <button type="submit" class="btn btn-primary">
-                                        Simpan
-                                    </button>
-                                </form>
+                                <?php if ($payment['status_bayar'] === 'menunggu verifikasi'): ?>
+                                    <form class="payment-status-form" method="post"
+                                          action="<?= url('/admin/pembayaran/status') ?>">
+                                        <input type="hidden" name="id_pembayaran"
+                                               value="<?= (int) $payment['id_pembayaran'] ?>">
+                                        <label class="sr-only"
+                                               for="status-pembayaran-<?= (int) $payment['id_pembayaran'] ?>">
+                                            Status pembayaran pesanan #<?= (int) $payment['id_pemesanan'] ?>
+                                        </label>
+                                        <select class="admin-input"
+                                                id="status-pembayaran-<?= (int) $payment['id_pembayaran'] ?>"
+                                                name="status_bayar" required>
+                                            <option value="" selected disabled>Pilih status</option>
+                                            <?php foreach ($statusPembayaran as $status): ?>
+                                                <option value="<?= e($status) ?>"><?= e(ucfirst($status)) ?></option>
+                                            <?php endforeach; ?>
+                                        </select>
+                                        <button type="submit" class="btn btn-primary">Simpan</button>
+                                    </form>
+                                <?php else: ?>
+                                    <span class="payment-status-locked">Status final</span>
+                                <?php endif; ?>
                             </td>
                         </tr>
                     <?php endforeach; ?>

@@ -113,7 +113,7 @@ class PaymentController
 
         $idPembayaran = (int) ($_POST['id_pembayaran'] ?? 0);
         $status = trim((string) ($_POST['status_bayar'] ?? ''));
-        $statusValid = ['menunggu verifikasi', 'diverifikasi', 'ditolak'];
+        $statusValid = ['diverifikasi', 'ditolak'];
 
         if ($idPembayaran < 1 || !in_array($status, $statusValid, true)) {
             $_SESSION['flash_error'] = 'Status pembayaran tidak valid.';
@@ -121,16 +121,14 @@ class PaymentController
         }
 
         if (!$this->payments->ubahStatus($idPembayaran, $status)) {
-            $_SESSION['flash_error'] = 'Data pembayaran tidak ditemukan.';
+            $_SESSION['flash_error'] = 'Pembayaran tidak ditemukan atau statusnya sudah diproses.';
             $this->redirect('/admin/pembayaran');
         }
 
         if ($status === 'diverifikasi') {
-            // Pembayaran diterima: pesanan otomatis masuk tahap cetak.
-            $this->payments->verifikasi($idPembayaran);
             $_SESSION['flash_ok'] = 'Pembayaran diverifikasi. Status pesanan otomatis menjadi "dicetak".';
         } else {
-            $_SESSION['flash_ok'] = 'Status pembayaran berhasil diperbarui.';
+            $_SESSION['flash_ok'] = 'Pembayaran ditolak. Customer dapat mengirim bukti pembayaran baru.';
         }
 
         $this->redirect('/admin/pembayaran');

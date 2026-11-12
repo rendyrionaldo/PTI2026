@@ -36,7 +36,7 @@ $menu = [
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($title) ?> | Admin Air_Advinterior</title>
 
-    <link rel="stylesheet" href="<?= BASE_URL ?>/Asset/CSS/back_style.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>/Asset/CSS/back_style.css?v=20261112-7">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body class="admin-body">

@@ -19,14 +19,34 @@ $path   = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $path   = '/' . trim(substr($path, strlen(BASE_URL)), '/');
 $method = $_SERVER['REQUEST_METHOD'];
 
+// Do not let browsers restore authenticated pages from cache after logout.
+if (
+    $path === '/admin' || str_starts_with($path, '/admin/')
+    || $path === '/pesanan' || str_starts_with($path, '/pesanan/')
+    || $path === '/pembayaran' || str_starts_with($path, '/pembayaran/')
+) {
+    header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+    header('Pragma: no-cache');
+    header('Expires: 0');
+}
+
 // Status login (nanti diisi AuthController saat login berhasil)
 $isLoggedIn = !empty($_SESSION['user_id']);
 
-// Hapus sesi dan arahkan pengguna kembali ke beranda.
+// Hapus sesi dan cookie, lalu arahkan pengguna ke halaman login.
 if ($path === '/logout') {
     $_SESSION = [];
+    $cookie = session_get_cookie_params();
+    setcookie(session_name(), '', [
+        'expires' => time() - 42000,
+        'path' => $cookie['path'],
+        'domain' => $cookie['domain'],
+        'secure' => $cookie['secure'],
+        'httponly' => $cookie['httponly'],
+        'samesite' => $cookie['samesite'] ?? 'Lax',
+    ]);
     session_destroy();
-    header('Location: ' . BASE_URL . '/');
+    header('Location: ' . BASE_URL . '/login');
     exit;
 }
 
